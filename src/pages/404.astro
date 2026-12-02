@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { APP_URL } from "../lib/url";
+import { copy } from "../lib/copy";
+import { pageUrl } from "../lib/i18n";
+---
+<Base locale="fi" route="home" title={copy.fi.notFound.title} noindex hreflang={false}>
+  <div class="wrap page-head" id="not-found" data-fi-home={pageUrl("fi", "home")} data-en-home={pageUrl("en", "home")} data-app={APP_URL()}>
+    <h1 class="glow-text" data-fi={copy.fi.notFound.heading} data-en={copy.en.notFound.heading}>{copy.fi.notFound.heading}</h1>
+    <p class="lead" data-lead>
+      {copy.fi.notFound.leadBefore}<a href={pageUrl("fi", "home")}>{copy.fi.notFound.home}</a>{copy.fi.notFound.or}<a href={APP_URL()}>{copy.fi.notFound.app}</a>.
+    </p>
+  </div>
+  <script is:inline define:vars={{
+    fi: copy.fi.notFound,
+    en: copy.en.notFound,
+    STORAGE: "seitseman-voimaa-site:lang",
+  }}>
+    (function () {
+      var box = document.getElementById("not-found");
+      if (!box) return;
+      var path = location.pathname;
+      var saved = "";
+      try { saved = localStorage.getItem(STORAGE) || ""; } catch (e) {}
+      var useEn = /\/en(\/|$)/.test(path) || saved === "en";
+      var t = useEn ? en : fi;
+      var home = box.getAttribute(useEn ? "data-en-home" : "data-fi-home");
+      var app = box.getAttribute("data-app");
+      var h1 = box.querySelector("h1");
+      if (h1) h1.textContent = t.heading;
+      document.title = t.title + " · Seitsemän voimaa";
+      document.documentElement.lang = useEn ? "en" : "fi";
+      var lead = box.querySelector("[data-lead]");
+      if (lead) {
+        lead.replaceChildren();
+        lead.appendChild(document.createTextNode(t.leadBefore));
+        var a1 = document.createElement("a");
+        a1.href = home;
+        a1.textContent = t.home;
+        lead.appendChild(a1);
+        lead.appendChild(document.createTextNode(t.or));
+        var a2 = document.createElement("a");
+        a2.href = app;
+        a2.textContent = t.app;
+        lead.appendChild(a2);
+        lead.appendChild(document.createTextNode("."));
+      }
+    })();
+  </script>
+  <noscript>
+    <div class="wrap" style="text-align:center;padding-bottom:2rem">
+      <p>{copy.fi.notFound.leadBefore}<a href={pageUrl("fi", "home")}>{copy.fi.notFound.home}</a>{copy.fi.notFound.or}<a href={APP_URL()}>{copy.fi.notFound.app}</a>.</p>
+      <p lang="en">{copy.en.notFound.leadBefore}<a href={pageUrl("en", "home")}>{copy.en.notFound.home}</a>{copy.en.notFound.or}<a href={APP_URL()}>{copy.en.notFound.app}</a>.</p>
+    </div>
+  </noscript>
+</Base>

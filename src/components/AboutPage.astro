@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import { APP_URL } from "../lib/url";
+import { brand } from "../lib/site";
+import { copy } from "../lib/copy";
+import { pageUrl, type Locale } from "../lib/i18n";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale];
+const a = t.about;
+---
+<Base locale={locale} route="about" title={a.title} description={a.description}>
+  <div class="wrap page-head">
+    <p class="eyebrow">{a.eyebrow}</p>
+    <h1 class="glow-text">{a.heading}</h1>
+    <p class="lead">{a.lead}</p>
+  </div>
+
+  <div class="prose" style="padding-bottom:0">
+    <h2>{a.triadTitle}</h2>
+    <p>{a.triadLead}</p>
+  </div>
+  <div class="wrap">
+    <div class="triad">
+      <div class="card"><h3>{a.planet}</h3><p class="eq">{a.planetEq}</p><p>{a.planetD}</p></div>
+      <div class="card"><h3>{a.sign}</h3><p class="eq">{a.signEq}</p><p>{a.signD}</p></div>
+      <div class="card"><h3>{a.house}</h3><p class="eq">{a.houseEq}</p><p>{a.houseD}</p></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>{a.example}</p>
+    <p>{a.example2}</p>
+
+    <h2>{a.fiveTitle}</h2>
+    <ul>
+      <li><strong>{a.traditional}</strong>{a.traditionalD}</li>
+      <li><strong>{a.hermetic}</strong>{a.hermeticD}</li>
+      <li><strong>{a.alchemy}</strong>{a.alchemyD}</li>
+      <li><strong>{a.gnostic}</strong>{a.gnosticD}</li>
+      <li><strong>{a.occult}</strong>{a.occultD}</li>
+    </ul>
+
+    <h2>{a.appTitle}</h2>
+    <p>{a.appBody}</p>
+    {a.appLangNote && <p>{a.appLangNote}</p>}
+    <p><a class="btn" href={APP_URL()}>{t.nav.openApp}</a></p>
+
+    <h2>{a.calcTitle}</h2>
+    <p>{a.calcBody}</p>
+
+    <h2>{a.authorTitle}</h2>
+    <p>{a.authorBodyBefore}<strong>{brand.author}</strong>{a.authorBodyAfter}<a class="art-link" href={brand.artUrl} target="_blank" rel="noopener">{t.footer.artLink}</a>.</p>
+
+    <h2>{a.blogTitle}</h2>
+    <p>{a.blogBody}<a href={pageUrl(locale, "blog")}>{a.blogLink}</a></p>
+  </div>
+</Base>

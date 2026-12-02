@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import { url, APP_URL } from "../lib/url";
+import { brand } from "../lib/site";
+import { copy } from "../lib/copy";
+import { pageUrl, type Locale } from "../lib/i18n";
+import { getPosts, formatDate } from "../lib/blog";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = copy[locale];
+const posts = (await getPosts(locale)).slice(0, 3);
+const tarot = ["i-maagikko", "ii-ylipapitar", "xvii-tahti", "xviii-kuu", "xix-aurinko", "xxi-maailma"];
+---
+<Base locale={locale} route="home">
+  <section class="hero">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="logo-halo"><img src={url("logo-mark.svg")} alt={t.home.logoAlt} width="300" height="300" /></div>
+      <p class="eyebrow">{t.home.eyebrow}</p>
+      <h1 class="glow-text">{brand.name}</h1>
+      <p class="lead">{t.home.lead}</p>
+      <div class="cta-row">
+        <a class="btn" href={APP_URL()}>{t.nav.openApp}</a>
+        <a class="btn ghost" href={pageUrl(locale, "about")}>{t.home.aboutCta}</a>
+      </div>
+      {t.home.appLangNote && <p class="app-lang-note">{t.home.appLangNote}</p>}
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 class="glow-text">{t.home.sectionsTitle}</h2>
+        <p>{t.home.sectionsLead}</p>
+      </div>
+      <div class="grid">
+        {t.sections.map((s) => (
+          <article class="card">
+            <span class="glyph">{s.g}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 class="glow-text">{t.home.shotsTitle}</h2>
+        <p>{t.home.shotsLead}</p>
+      </div>
+      <div class="shots" tabindex="0" aria-label={t.home.shotsAria}>
+        {t.shots.map((s) => (
+          <figure><img src={url(`kuvat/${s.f}`)} alt={t.home.shotAlt(s.c)} width="390" height="844" loading="lazy" /><figcaption>{s.c}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 class="glow-text">{t.home.tarotTitle}</h2>
+          <p>{t.home.tarotLead}</p>
+          <p><a class="btn ghost" href={`${APP_URL()}#/tarot`}>{t.home.tarotCta}</a></p>
+        </div>
+        <div class="tarot-strip" style="grid-template-columns: repeat(3, 1fr)">
+          {tarot.map((c) => <img src={url(`kuvat/tarot/${c}.webp`)} alt={t.home.tarotAlt} width="800" height="1200" loading="lazy" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 class="glow-text">{t.home.postsTitle}</h2>
+        <p>{t.home.postsLead}</p>
+      </div>
+      <div class="post-list">
+        {posts.map((p) => (
+          <a class="card post-card" href={pageUrl(locale, "blog", p.id + "/")}>
+            <div class="meta">{formatDate(p.data.pubDate, locale)}{p.data.draft && <span class="pill">{t.home.draft}</span>}</div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+          </a>
+        ))}
+      </div>
+      {posts.length === 0 && <p style="text-align:center;color:var(--text-dim)">{t.home.emptyPosts}</p>}
+      <p style="text-align:center; margin-top:1.6rem"><a href={pageUrl(locale, "blog")}>{t.home.allPosts}</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="notice" style="text-align:center">
+        <strong>{t.home.feedbackTitle}</strong> {t.home.feedbackLead} <a href={pageUrl(locale, "feedback")}>{t.home.feedbackCta}</a>
+      </div>
+      <div class="notice" style="text-align:center">
+        <strong>{t.home.privacyNotice}</strong> {t.home.privacyBody} <a href={pageUrl(locale, "privacy")}>{t.home.privacyLink}</a>
+      </div>
+    </div>
+  </section>
+</Base>

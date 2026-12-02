@@ -1,0 +1,27 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { copy } from "../../lib/copy";
+import { pageUrl } from "../../lib/i18n";
+import { getPosts, formatDate } from "../../lib/blog";
+import ExploreInApp from "../../components/ExploreInApp.astro";
+
+export async function getStaticPaths() {
+  const posts = await getPosts("fi");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const t = copy.fi.blog;
+---
+<Base locale="fi" route="blog" title={post.data.title} description={post.data.description} noindex={post.data.draft} hreflang={false}>
+  <div class="wrap page-head">
+    <a class="back-link" href={pageUrl("fi", "blog")}>{t.back}</a>
+    <div class="meta">{formatDate(post.data.pubDate, "fi")}{post.data.draft && <span class="pill">{t.draft}</span>}</div>
+    <h1 class="glow-text">{post.data.title}</h1>
+    <p class="lead">{post.data.description}</p>
+  </div>
+  {post.data.draft && <div class="draft-banner"><strong>{t.draftStrong}</strong> {t.draftBanner}</div>}
+  <article class="prose"><Content /></article>
+  <ExploreInApp locale="fi" topics={post.data.topics} />
+</Base>

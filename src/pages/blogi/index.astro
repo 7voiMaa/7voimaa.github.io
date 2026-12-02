@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import { copy } from "../../lib/copy";
+import { pageUrl } from "../../lib/i18n";
+import { getPosts, formatDate } from "../../lib/blog";
+const posts = await getPosts("fi");
+const t = copy.fi.blog;
+---
+<Base locale="fi" route="blog" title={t.title} description={t.description}>
+  <div class="wrap page-head">
+    <p class="eyebrow">{t.title}</p>
+    <h1 class="glow-text">{t.heading}</h1>
+    <p class="lead">{t.leadBefore}<a href={pageUrl("fi", "rss")}>{t.rss}</a></p>
+  </div>
+  <div class="wrap" style="max-width: 46rem">
+    <div class="post-list">
+      {posts.map((p) => (
+        <a class="card post-card" href={pageUrl("fi", "blog", p.id + "/")}>
+          <div class="meta">{formatDate(p.data.pubDate, "fi")}{p.data.draft && <span class="pill">{t.draft}</span>}</div>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+      {posts.length === 0 && <p style="text-align:center;color:var(--text-dim)">{t.empty}</p>}
+    </div>
+  </div>
+</Base>

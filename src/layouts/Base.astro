@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+import { url, APP_URL } from "../lib/url";
+import { brand, LANG_STORAGE_KEY } from "../lib/site";
+import { copy } from "../lib/copy";
+import type { Locale, RouteId } from "../lib/i18n";
+import { pageUrl, localeSwitchUrl, ogLocale, htmlLang } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+  route?: RouteId;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  image?: string;
+  hreflang?: boolean;
+}
+const {
+  locale = "fi",
+  route = "home",
+  title,
+  description,
+  noindex = false,
+  image,
+  hreflang = true,
+} = Astro.props;
+const t = copy[locale];
+const desc = description ?? t.defaultDescription;
+const fullTitle = title ? `${title} · ${brand.name}` : `${brand.name} · ${locale === "fi" ? brand.taglineFi : brand.taglineEn}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image ?? url("icon.png"), Astro.site).href;
+const nav = [
+  { href: pageUrl(locale, "home"), label: t.nav.home, id: "home", on: route === "home", cls: "home" },
+  { href: pageUrl(locale, "about"), label: t.nav.about, id: "about", on: route === "about" },
+  { href: pageUrl(locale, "blog"), label: t.nav.blog, id: "blog", on: route === "blog" },
+  { href: pageUrl(locale, "feedback"), label: t.nav.feedback, id: "feedback", on: route === "feedback" },
+  { href: pageUrl(locale, "privacy"), label: t.nav.privacy, id: "privacy", on: route === "privacy", cls: "privacy-nav" },
+];
+const altUrl = localeSwitchUrl(locale, route);
+const selfUrl = pageUrl(locale, route);
+const fiHome = pageUrl("fi", "home");
+const enHome = pageUrl("en", "home");
+---
+<!doctype html>
+<html lang={htmlLang(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070707" />
+    <meta name="color-scheme" content="dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {hreflang && (
+      <>
+        <link rel="alternate" hreflang="fi" href={new URL(pageUrl("fi", route), Astro.site).href} />
+        <link rel="alternate" hreflang="en" href={new URL(pageUrl("en", route), Astro.site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(pageUrl("fi", route), Astro.site).href} />
+      </>
+    )}
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url("icon-192.png")} />
+    <link rel="alternate" type="application/rss+xml" title={t.rssTitle} href={pageUrl(locale, "rss")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale(locale)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body data-home={route === "home" ? "1" : undefined} data-lang={locale} data-fi-home={fiHome} data-en-home={enHome}>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand-row">
+          <a class="brand" href={pageUrl(locale, "home")}><img src={url("logo-mark.svg")} alt="" width="38" height="38" /><span>{brand.name}</span></a>
+          <nav class="lang-switch" aria-label={t.langAria}>
+            <a href={locale === "fi" ? selfUrl : altUrl} hreflang="fi" lang="fi" data-set-lang="fi" aria-current={locale === "fi" ? "true" : undefined}>FI</a>
+            <span class="sep" aria-hidden="true">|</span>
+            <a href={locale === "en" ? selfUrl : altUrl} hreflang="en" lang="en" data-set-lang="en" aria-current={locale === "en" ? "true" : undefined}>EN</a>
+          </nav>
+        </div>
+        <nav class="nav" aria-label={t.navAria}>
+          {nav.map((n) => (
+            <a class={n.cls} href={n.href} aria-current={n.on ? "page" : undefined}>{n.label}</a>
+          ))}
+          <a class="btn" href={APP_URL()}>{t.nav.openApp}</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label={t.footerAria}>
+          <a href={APP_URL()}>{t.nav.openApp}</a>
+          <a href={pageUrl(locale, "about")}>{t.nav.about}</a>
+          <a href={pageUrl(locale, "blog")}>{t.nav.blog}</a>
+          <a href={pageUrl(locale, "feedback")}>{t.nav.feedback}</a>
+          <a href={pageUrl(locale, "rss")}>RSS</a>
+          <a href={pageUrl(locale, "privacy")}>{t.nav.privacy}</a>
+        </nav>
+        <p>{brand.name}</p>
+        <p><a class="art-link" href={brand.artUrl} target="_blank" rel="noopener">{t.footer.artLink}</a></p>
+        <p>{t.footer.noTracking}</p>
+      </div>
+    </footer>
+    <script is:inline define:vars={{ LANG_STORAGE_KEY }}>
+      (function () {
+        try {
+          document.querySelectorAll("[data-set-lang]").forEach(function (a) {
+            a.addEventListener("click", function () {
+              localStorage.setItem(LANG_STORAGE_KEY, a.getAttribute("data-set-lang") || "");
+            });
+          });
+          if (document.body.getAttribute("data-home") !== "1") return;
+          var saved = localStorage.getItem(LANG_STORAGE_KEY);
+          if (!saved) return;
+          var current = document.body.getAttribute("data-lang");
+          if (saved === current) return;
+          var dest = saved === "en" ? document.body.getAttribute("data-en-home") : document.body.getAttribute("data-fi-home");
+          if (dest) location.replace(dest);
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>

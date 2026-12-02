@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Seitsemän voimaa">
+  <defs>
+    <radialGradient id="bgRad" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#1a2744"/>
+      <stop offset="42%" stop-color="#10101a"/>
+      <stop offset="100%" stop-color="#0a0a0c"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a7340"/>
+      <stop offset="35%" stop-color="#e8d48a"/>
+      <stop offset="50%" stop-color="#c4a35a"/>
+      <stop offset="70%" stop-color="#f3e4b0"/>
+      <stop offset="100%" stop-color="#8a7340"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a7340"/>
+      <stop offset="50%" stop-color="#d4c07a"/>
+      <stop offset="100%" stop-color="#c4a35a"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- faint outer halo -->
+  <circle cx="512" cy="512" r="340" fill="none" stroke="#c4a35a" stroke-width="0.6" opacity="0.18"/>
+  <circle cx="512" cy="512" r="302" fill="none" stroke="url(#goldStroke)" stroke-width="1.35" opacity="0.85" class="" filter="url(#glow)"/>
+  <circle cx="512" cy="512" r="286" fill="none" stroke="#c4a35a" stroke-width="0.7" opacity="0.45" class=""/>
+  <line x1="512.00" y1="210.00" x2="512.00" y2="224.00" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="748.11" y1="323.71" x2="737.17" y2="332.43" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="806.43" y1="579.20" x2="792.78" y2="576.09" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="643.03" y1="784.09" x2="636.96" y2="771.48" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="380.97" y1="784.09" x2="387.04" y2="771.48" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="217.57" y1="579.20" x2="231.22" y2="576.09" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="275.89" y1="323.71" x2="286.83" y2="332.43" stroke="#c4a35a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+  <!-- faint {7/2} -->
+  <path d="M 512.00 276.00 L 742.08 564.51 L 409.60 724.63 L 327.49 364.86 L 696.51 364.86 L 614.40 724.63 L 281.92 564.51 L 512.00 276.00 Z" fill="none" stroke="#c4a35a" stroke-width="0.7" opacity="0.28"/>
+  <!-- heptagon -->
+  <path d="M 512.00 276.00 L 696.51 364.86 L 742.08 564.51 L 614.40 724.63 L 409.60 724.63 L 281.92 564.51 L 327.49 364.86 Z" fill="none" stroke="#c4a35a" stroke-width="0.6" opacity="0.4"/>
+  <!-- main {7/3} heptagram, slightly filled -->
+  <path d="M 512.00 276.00 L 614.40 724.63 L 327.49 364.86 L 742.08 564.51 L 281.92 564.51 L 696.51 364.86 L 409.60 724.63 L 512.00 276.00 Z" fill="rgba(196,163,90,0.045)" stroke="url(#goldStroke)" stroke-width="2.15" stroke-linejoin="miter" stroke-miterlimit="8" class="" pathLength="1" filter="url(#glow)"/>
+  <circle cx="512" cy="512" r="92" fill="none" stroke="url(#goldSoft)" stroke-width="1.1" opacity="0.75" class=""/>
+  <circle cx="512" cy="512" r="78" fill="none" stroke="#c4a35a" stroke-width="0.5" opacity="0.35"/>
+  <path d="M 512.00 442.00 L 542.37 575.07 L 457.27 468.36 L 580.24 527.58 L 443.76 527.58 L 566.73 468.36 L 481.63 575.07 L 512.00 442.00 Z" fill="none" stroke="#e8d48a" stroke-width="0.9" opacity="0.7"/>
+  <circle cx="512" cy="512" r="28" fill="none" stroke="url(#goldStroke)" stroke-width="1.2" opacity="0.9"/>
+  <circle cx="512" cy="512" r="6.5" fill="#e8d48a" stroke="none" filter="url(#glow)"/>
+  <g class="" transform="translate(512.00 244.00) scale(0.4600)">
+      <path d="M -32 -10 L 12 -10 M -14 -32 L -14 8" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#7a78a0"/>
+      <path d="M 4 -10 Q 6 42 38 32" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#7a78a0"/></g>
+<g class="" transform="translate(721.53 344.90) scale(0.4600)">
+      <path d="M -30 -2 Q -28 -40 8 -40" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#6e7ab8"/>
+      <path d="M 6 -48 L 6 40 M -18 8 L 36 8" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#6e7ab8"/></g>
+<g class="" transform="translate(773.28 571.64) scale(0.4600)">
+      <circle cx="-8" cy="10" r="22" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#b85a4c"/>
+      <path d="M 8 -6 L 32 -30 M 14 -30 L 32 -30 L 32 -12" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#b85a4c"/></g>
+<g class="" transform="translate(628.28 753.46) scale(0.4600)">
+      <circle cx="0" cy="0" r="28" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#d4af37"/>
+      <circle cx="0" cy="0" r="8" fill="#d4af37" stroke="none"/></g>
+<g class="" transform="translate(395.72 753.46) scale(0.4600)">
+      <circle cx="0" cy="-14" r="22" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#6a9a74"/>
+      <path d="M 0 8 L 0 44 M -16 28 L 16 28" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#6a9a74"/></g>
+<g class="" transform="translate(250.72 571.64) scale(0.4600)">
+      <path d="M -24 -44 Q 0 -20 24 -44" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#c48a4a"/>
+      <path d="M -24 -44 L -20 -36 M 24 -44 L 20 -36" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#c48a4a"/>
+      <circle cx="0" cy="-2" r="18" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#c48a4a"/>
+      <path d="M 0 16 L 0 46 M -16 32 L 16 32" fill="none" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke="#c48a4a"/></g>
+<g class="" transform="translate(302.47 344.90) scale(0.4600)">
+      <path d="M 12 -30 A 34 34 0 1 0 12 30 A 26 26 0 1 1 12 -30 Z" fill="#c5bdd4" stroke="#c5bdd4" stroke-width="2"/></g>
+  
+</svg>

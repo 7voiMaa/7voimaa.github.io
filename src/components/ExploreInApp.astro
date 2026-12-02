@@ -1,0 +1,29 @@
+---
+import { APP_URL } from "../lib/url";
+import { appPathForTopic, normalizeTopic, topicCardCopy, type Topic } from "../lib/topics";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  topics?: { type: string; id?: string | number }[];
+}
+const { locale, topics = [] } = Astro.props;
+const items: { topic: Topic; href: string; title: string; lead: string; cta: string }[] = [];
+for (const raw of topics) {
+  const topic = normalizeTopic(raw);
+  if (!topic) continue;
+  const copy = topicCardCopy(topic, locale);
+  items.push({ topic, href: `${APP_URL()}#${appPathForTopic(topic)}`, ...copy });
+}
+---
+{items.length > 0 && (
+  <aside class="explore-card" aria-label={locale === "fi" ? "Tutki omalla kartallasi" : "Explore on your own chart"}>
+    {items.map((item) => (
+      <div class="explore-item">
+        <h2 class="glow-text">{item.title}</h2>
+        <p>{item.lead}</p>
+        <p><a class="btn" href={item.href}>{item.cta}</a></p>
+      </div>
+    ))}
+  </aside>
+)}

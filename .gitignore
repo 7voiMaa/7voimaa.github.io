@@ -1,0 +1,24 @@
+node_modules/
+dist/
+app/node_modules/
+screenshots/
+.astro/
+app/dist/
+tmp-write/
+*.log
+.DS_Store
+
+# Salaisuudet ja allekirjoitusavaimet — ei koskaan repoon
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+**/keystore.properties
+play-release/
+android/
+*.apk
+*.aab

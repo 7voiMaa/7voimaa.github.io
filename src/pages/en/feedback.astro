@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import FeedbackForm from "../../components/FeedbackForm.astro";
+import { copy } from "../../lib/copy";
+const t = copy.en.feedback;
+---
+<Base locale="en" route="feedback" title={t.title} description={t.description}>
+  <div class="wrap page-head">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1 class="glow-text">{t.heading}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+  <FeedbackForm locale="en" />
+</Base>

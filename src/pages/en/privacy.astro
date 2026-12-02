@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import raw from "../../data/tietosuoja-lahde.html?raw";
+import { formConfig, injectContactEmail } from "../../lib/site";
+import { copy } from "../../lib/copy";
+
+function article(id: string): string {
+  const m = raw.match(new RegExp(`<article id="${id}"[^>]*>([\\s\\S]*?)</article>`));
+  if (!m) throw new Error("tietosuoja-lahde.html: article " + id + " puuttuu");
+  return injectContactEmail(m[1]);
+}
+const en = article("en");
+const t = copy.en.privacy;
+---
+<Base locale="en" route="privacy" title={t.title} description={t.description}>
+  <div class="wrap page-head">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1 class="glow-text">{t.heading}</h1>
+    <p class="lead">{t.lead}</p>
+  </div>
+
+  <div class="prose" lang="en">
+    <div set:html={en.replace(/<h1>[\s\S]*?<\/h1>/, "")} />
+    <h2>{t.siteTitle}</h2>
+    <p>{t.siteBody}</p>
+    <h2>{t.formTitle}</h2>
+    <p>{t.formBody1}</p>
+    <p>{t.formBody2} <a href={formConfig.providerUrl}>{formConfig.providerUrl.replace("https://", "")}</a>.</p>
+    <p>{t.formBody3}</p>
+  </div>
+</Base>

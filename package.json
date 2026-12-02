@@ -1,0 +1,26 @@
+{
+  "name": "seitseman-voimaa-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build:site": "astro build",
+    "build:app": "node scripts/build-app.mjs",
+    "build": "npm run build:site && npm run build:app",
+    "build:preview": "SHOW_DRAFTS=1 npm run build",
+    "preview": "node scripts/preview.mjs",
+    "shots": "node scripts/shots.mjs",
+    "check": "node scripts/check.mjs",
+    "sync-app": "bash scripts/sync-app.sh",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0",
+    "yaml": "^2.9.1"
+  }
+}

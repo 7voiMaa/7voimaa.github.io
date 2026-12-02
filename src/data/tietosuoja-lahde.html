@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tietosuojaseloste — Seitsemän voimaa</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0 auto;
+      max-width: 42rem;
+      padding: 2rem 1.25rem 4rem;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      color: #1a1a1a;
+      background: #fbfaf6;
+    }
+    h1, h2 { font-weight: 600; letter-spacing: 0.02em; }
+    h1 { font-size: 1.8rem; margin: 0 0 0.4rem; }
+    h2 { font-size: 1.2rem; margin: 1.8rem 0 0.5rem; }
+    .meta { color: #555; font-size: 0.95rem; margin-bottom: 2rem; }
+    nav a { color: #6b5420; }
+    hr { border: 0; border-top: 1px solid #ddd6c4; margin: 3rem 0; }
+    .placeholder { background: #fff3cd; padding: 0.05em 0.25em; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#fi">Suomi</a> · <a href="#en">English</a>
+  </nav>
+
+  <article id="fi" lang="fi">
+    <h1>Tietosuojaseloste</h1>
+    <p class="meta">
+      Sovellus: Seitsemän voimaa (Android, pakettitunnus fi.seitsemanvoimaa.app)<br />
+      Rekisterinpitäjä: Karoliina Peippo, Suomi<br />
+      Voimassa: 2.12.2026
+    </p>
+
+    <h2>1. Lyhyesti</h2>
+    <p>
+      Seitsemän voimaa toimii laitteellasi ilman käyttäjätiliä ja ilman verkkoyhteyttä.
+      Sovellus ei lähetä syntymätietojasi eikä muutakaan henkilötietoa kehittäjälle
+      eikä millekään palvelimelle. Mainoksia, analytiikkaa tai seurantatyökaluja ei ole.
+    </p>
+
+    <h2>2. Mitä tietoja sovellus säilyttää laitteella</h2>
+    <p>
+      Jos täytät syntymäprofiilin, tiedot tallentuvat vain kyseisen laitteen
+      paikalliseen tallennustilaan (selaimen paikallinen varasto, localStorage), avaimella
+      <em>seitseman-voimaa:v1</em>. Tallenteeseen voi kuulua:
+    </p>
+    <ul>
+      <li>profiilin nimi (oma profiili tai itse antamasi nimi)</li>
+      <li>syntymäaika ja mahdollinen syntymäkellonaika</li>
+      <li>syntymäpaikka, jonka valitset sovelluksen mukana tulevasta kaupunkilistasta
+          (nimi, maa, aikavyöhyke sekä pituus- ja leveysaste)</li>
+      <li>sovellusasetukset, esimerkiksi huonejärjestelmä ja aktiivinen profiili</li>
+    </ul>
+    <p>
+      Sovellus ei käytä laitteen sijaintipalvelua eikä kysy sijaintilupaa.
+      Kaupunki valitaan paikallisesta listasta. Planeettalaskenta tehdään laitteella
+      mukana tulevalla laskentakirjastolla.
+    </p>
+    <p>
+      Lisäksi sovellus voi pitää istunnon ajan merkin siitä, että avausnäyttö on jo nähty
+      (sessionStorage). Tämä ei sisällä syntymätietoja.
+    </p>
+
+    <h2>3. Mitä tietoja ei kerätä</h2>
+    <p>
+      Kehittäjä ei kerää, vastaanota eikä säilytä käyttäjien henkilötietoja omilla
+      palvelimillaan. Sovelluksessa ei ole tilin luontia, kirjautumista, ostoksia,
+      mainoksia, analytiikkaa, kaatumisraportointia eikä kolmansien osapuolten
+      seurantapikseleitä. Sovellus ei tarvitse verkkoa sisältönsä näyttämiseen.
+    </p>
+
+    <h2>4. Verkko-oikeus</h2>
+    <p>
+      Android-sovelluksella on tekninen verkkoyhteyden oikeus (INTERNET), joka kuuluu
+      käytetyn alustan (Capacitor / WebView) oletuksiin. Sovelluksen oma koodi ei tee
+      verkkopyyntöjä sisällön, analytiikan tai henkilötietojen lähettämiseksi.
+      Jos jaat tekstin laitteen jakotoiminnolla, valitsemasi kohdesovellus toimii
+      omien ehtojensa mukaisesti; kehittäjä ei vastaanota tätä jakoa.
+    </p>
+
+    <h2>5. Androidin varmuuskopio</h2>
+    <p>
+      Sovelluksen nykyisessä Android-asetuksessa laitteen varmuuskopiointi on sallittu
+      (android:allowBackup). Jos olet ottanut käyttöön laitteen varmuuskopioinnin
+      (esimerkiksi Googlen varmuuskopion), paikalliseen tallennustilaan tallennetut
+      syntymätiedot voivat sisältyä kyseiseen varmuuskopioon. Tämä on laitteen
+      järjestelmän toiminto, ei sovelluksen omaa tiedonsiirtoa kehittäjälle.
+    </p>
+
+    <h2>6. Tietojen poistaminen</h2>
+    <p>
+      Voit poistaa tiedot tyhjentämällä sovelluksen tiedot laitteen asetuksista
+      (Asetukset → Sovellukset → Seitsemän voimaa → Tallennustila → Tyhjennä tiedot)
+      tai poistamalla sovelluksen asennuksen. Molemmat poistavat paikallisen tallenteen
+      tältä laitteelta. Jos käytössä on laitteen varmuuskopio, poista tarvittaessa myös
+      sen sisältämä sovelluksen data laitteen varmuuskopioinnin ohjeiden mukaan.
+    </p>
+
+    <h2>7. Lasten tiedot</h2>
+    <p>
+      Sovellus on tarkoitettu aikuisille. Sitä ei ole suunnattu alle 13-vuotiaille,
+      eikä kehittäjä tietoisesti kerää lasten tietoja.
+    </p>
+
+    <h2>8. Oikeutesi</h2>
+    <p>
+      Koska kehittäjä ei vastaanota henkilötietojasi, rekisteröidyn oikeuksia
+      (tarkastaminen, oikaisu, poisto, siirto) toteutetaan ensisijaisesti laitteellasi:
+      voit muokata tai poistaa profiileja sovelluksessa ja tyhjentää tiedot kuten
+      edellä. Jos sinulla on kysyttävää, ota yhteyttä alla olevaan osoitteeseen.
+    </p>
+    <p>
+      Euroopan talousalueella henkilötietojen käsittelyyn sovelletaan yleistä
+      tietosuoja-asetusta (GDPR) siltä osin kuin henkilötietoja käsitellään.
+      Tässä sovelluksessa kehittäjä ei käsittele tietoja omalla palvelimellaan.
+    </p>
+
+    <h2>9. Muutokset</h2>
+    <p>
+      Jos tietojen käsittelytapa muuttuu, tämä seloste päivitetään ja voimaantulopäivä
+      muutetaan. Merkittävistä muutoksista pyritään kertomaan myös sovelluksessa tai
+      kauppaesittelyssä.
+    </p>
+
+    <h2>10. Yhteystiedot</h2>
+    <p>
+      Karoliina Peippo<br />
+      Sähköposti: {{CONTACT_EMAIL}}
+    </p>
+  </article>
+
+  <hr />
+
+  <article id="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p class="meta">
+      App: Seitsemän voimaa (Android, package name fi.seitsemanvoimaa.app)<br />
+      Data controller: Karoliina Peippo, Finland<br />
+      Effective: 2 December 2026
+    </p>
+
+    <h2>1. In short</h2>
+    <p>
+      Seitsemän voimaa runs on your device without an account and without a network
+      connection. The app does not send your birth data or any other personal data
+      to the developer or to any server. There are no ads, analytics, or tracking tools.
+    </p>
+
+    <h2>2. What the app stores on the device</h2>
+    <p>
+      If you fill in a birth profile, the data is stored only in that device's local
+      storage (the web view's localStorage), under the key
+      <em>seitseman-voimaa:v1</em>. The store may include:
+    </p>
+    <ul>
+      <li>a profile name (your own profile or a name you enter)</li>
+      <li>date of birth and, if provided, time of birth</li>
+      <li>place of birth, chosen from the city list bundled with the app
+          (name, country, time zone, and latitude/longitude)</li>
+      <li>app settings, such as house system and the active profile</li>
+    </ul>
+    <p>
+      The app does not use the device's location services and does not request a
+      location permission. The city is selected from a local list. Planetary
+      calculations are performed on the device with a bundled calculation library.
+    </p>
+    <p>
+      The app may also keep a session-only flag that the opening screen has already
+      been seen (sessionStorage). This flag does not include birth data.
+    </p>
+
+    <h2>3. What is not collected</h2>
+    <p>
+      The developer does not collect, receive, or store users' personal data on any
+      server. The app has no account creation, sign-in, in-app purchases, advertising,
+      analytics, crash reporting, or third-party tracking pixels. A network connection
+      is not required to display the app's content.
+    </p>
+
+    <h2>4. Internet permission</h2>
+    <p>
+      The Android app has a technical INTERNET permission, which is a default of the
+      platform it uses (Capacitor / WebView). The app's own code does not make network
+      requests to fetch content, run analytics, or send personal data. If you share
+      text with the device's share sheet, the destination app you choose acts under
+      its own terms; the developer does not receive that share.
+    </p>
+
+    <h2>5. Android backup</h2>
+    <p>
+      In the current Android configuration, device backup is allowed
+      (android:allowBackup). If you have enabled device backup (for example Google
+      backup), birth data stored in local storage may be included in that backup.
+      This is a function of the device's system, not a transfer of data from the app
+      to the developer.
+    </p>
+
+    <h2>6. Deleting your data</h2>
+    <p>
+      You can delete the data by clearing the app's storage in the device settings
+      (Settings → Apps → Seitsemän voimaa → Storage → Clear data) or by uninstalling
+      the app. Either action removes the local store from that device. If device
+      backup is enabled, also remove the app's data from the backup if you wish,
+      following your device's backup instructions.
+    </p>
+
+    <h2>7. Children's data</h2>
+    <p>
+      The app is intended for adults. It is not directed at children under 13, and
+      the developer does not knowingly collect children's data.
+    </p>
+
+    <h2>8. Your rights</h2>
+    <p>
+      Because the developer does not receive your personal data, rights of access,
+      rectification, erasure, and portability are exercised primarily on your device:
+      you can edit or delete profiles in the app and clear the data as described
+      above. If you have questions, use the contact address below.
+    </p>
+    <p>
+      In the European Economic Area, the General Data Protection Regulation (GDPR)
+      applies to the extent personal data is processed. In this app, the developer
+      does not process your data on a server of their own.
+    </p>
+
+    <h2>9. Changes</h2>
+    <p>
+      If the way data is handled changes, this policy will be updated and the
+      effective date changed. Material changes will also be noted in the app or the
+      store listing where practical.
+    </p>
+
+    <h2>10. Contact</h2>
+    <p>
+      Karoliina Peippo<br />
+      Email: {{CONTACT_EMAIL}}
+    </p>
+  </article>
+</body>
+</html>
