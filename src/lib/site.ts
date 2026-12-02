@@ -33,4 +33,17 @@ export function injectContactEmail(html: string): string {
   return html.replaceAll("{{CONTACT_EMAIL}}", `<a href="mailto:${email}">${email}</a>`);
 }
 
+/**
+ * Hakukonevarmennus (ks. JULKAISU.md, "Hakukoneet"). Tyhjä merkkijono = metatagia ei tulosteta.
+ * Arvo on varmennuskoodi, ei koko tagi. Voi antaa myös ympäristömuuttujalla
+ * GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION.
+ */
+export const searchVerification = {
+  google: process.env.GOOGLE_SITE_VERIFICATION || "",
+  bing: process.env.BING_SITE_VERIFICATION || "",
+} as const;
+
+/** Jakokuvat (public/): suomi ja englanti, 1200x630. Luodaan komennolla `node scripts/make-og.mjs`. */
+export const ogImages = { fi: "og-kuva.png", en: "og-kuva-en.png" } as const;
+
 export const LANG_STORAGE_KEY = "seitseman-voimaa-site:lang";

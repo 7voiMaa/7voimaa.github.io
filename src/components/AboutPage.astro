@@ -10,7 +10,7 @@ const { locale } = Astro.props;
 const t = copy[locale];
 const a = t.about;
 ---
-<Base locale={locale} route="about" title={a.title} description={a.description}>
+<Base locale={locale} route="about" title={a.seoTitle} description={a.description}>
   <div class="wrap page-head">
     <p class="eyebrow">{a.eyebrow}</p>
     <h1 class="glow-text">{a.heading}</h1>

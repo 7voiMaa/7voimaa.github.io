@@ -5,14 +5,22 @@ import { brand } from "../lib/site";
 import { copy } from "../lib/copy";
 import { pageUrl, type Locale } from "../lib/i18n";
 import { getPosts, formatDate } from "../lib/blog";
+import { homeJsonLd } from "../lib/seo";
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale];
 const posts = (await getPosts(locale)).slice(0, 3);
-const tarot = ["i-maagikko", "ii-ylipapitar", "xvii-tahti", "xviii-kuu", "xix-aurinko", "xxi-maailma"];
+const tarot = [
+  { f: "i-maagikko", fi: "Maagikko", en: "The Magician" },
+  { f: "ii-ylipapitar", fi: "Ylipapitar", en: "The High Priestess" },
+  { f: "xvii-tahti", fi: "Tähti", en: "The Star" },
+  { f: "xviii-kuu", fi: "Kuu", en: "The Moon" },
+  { f: "xix-aurinko", fi: "Aurinko", en: "The Sun" },
+  { f: "xxi-maailma", fi: "Maailma", en: "The World" },
+];
 ---
-<Base locale={locale} route="home">
+<Base locale={locale} route="home" jsonLd={homeJsonLd(locale)}>
   <section class="hero">
     <div class="rays" aria-hidden="true"></div>
     <div class="wrap">
@@ -71,7 +79,7 @@ const tarot = ["i-maagikko", "ii-ylipapitar", "xvii-tahti", "xviii-kuu", "xix-au
           <p><a class="btn ghost" href={`${APP_URL()}#/tarot`}>{t.home.tarotCta}</a></p>
         </div>
         <div class="tarot-strip" style="grid-template-columns: repeat(3, 1fr)">
-          {tarot.map((c) => <img src={url(`kuvat/tarot/${c}.webp`)} alt={t.home.tarotAlt} width="800" height="1200" loading="lazy" />)}
+          {tarot.map((c) => <img src={url(`kuvat/tarot/${c.f}.webp`)} alt={`${t.home.tarotAlt}: ${locale === "fi" ? c.fi : c.en}`} width="800" height="1200" loading="lazy" />)}
         </div>
       </div>
     </div>

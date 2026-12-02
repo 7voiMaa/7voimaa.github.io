@@ -57,13 +57,44 @@ Kirjoitukset, joissa on frontmatterissa `draft: true`, **eivät tule julkiseen s
    Rakenna sitten uusi APK/AAB (`npm run build` sovelluskansiossa) ja päivitä se Play Consoleen.
 7. Päivitä tietosuojaselosteen osoite Play Consoleen uuteen osoitteeseen.
 
+## Hakukoneet (SEO)
+
+Mitä sivustolla on valmiina: otsikko ja kuvaus jokaisella sivulla, canonical, hreflang (fi/en/x-default), Open Graph ja Twitter-kortti (`summary_large_image`) 1200×630 jakokuvalla, `robots.txt`, `sitemap.xml` (julkiset sivut kielipareineen + julkaistut kirjoitukset; ei luonnoksia eikä 404-sivua), noindex luonnoksille ja 404:lle sekä JSON-LD (etusivulla WebSite + Organization + Person, sovelluksella WebApplication, kirjoituksilla BlogPosting). Kirjoitukset saavat lisäksi `og:type=article` ja `article:published_time`.
+
+`npm run check` ajaa myös `scripts/check-seo.mjs`:n: yksi h1 per sivu, alt-tekstit, lang, kuvausten pituus, JSON-LD:n jäsentyminen, sivukartan ja robots.txt:n oikeellisuus sekä jakokuvan koko.
+
+**Sivuston osoite on yksi asetus.** GitHubin työnkulku hakee osoitteen Pagesilta (`SITE_URL`), joten kun Pagesiin asetetaan oma domain (`7voimaa.fi`, ks. yllä), sivukartta, canonical-osoitteet, jakokuvien osoitteet ja JSON-LD vaihtuvat itsestään seuraavassa julkaisussa. Paikallisten rakennusten oletus on `DEFAULT_SITE` tiedostossa `site.config.mjs` (nyt `https://7voimaa.github.io`); vaihda se vasta, jos haluat sen myös paikalliseen rakennukseen.
+
+**Domainin vaihdon jälkeen:** lisää uusi sivusto (`https://7voimaa.fi`) Search Consoleen ja Bingiin erikseen ja lähetä sivukartta uudelleen. Vanhan osoitteen (`7voimaa.github.io`) GitHub ohjaa uuteen automaattisesti (301), kun oma domain on asetettu.
+
+### Jakokuvan päivitys
+
+Kuvat ovat `public/og-kuva.png` (suomi) ja `public/og-kuva-en.png` (englanti). Ne luodaan skriptillä `node scripts/make-og.mjs` (tarvitsee Chromen). Skripti on ainoa paikka, jossa kuvan tekstit ja värit ovat; aja se uudelleen, jos tagline tai ulkoasu muuttuu.
+
+### Search Console -vahvistus (Google)
+
+1. Avaa https://search.google.com/search-console ja valitse *Lisää resurssi* → **URL-etuliite** → `https://7voimaa.github.io/` (domainin vaihdon jälkeen `https://7voimaa.fi/`).
+2. Valitse vahvistustavaksi **HTML-tunniste**. Google näyttää rivin `<meta name="google-site-verification" content="KOODI" />`. Kopioi vain `KOODI`.
+3. Liitä koodi tiedostoon `src/lib/site.ts`: `searchVerification.google` (tyhjä merkkijono = tagia ei tulosteta). Vaihtoehtoisesti aseta työnkulun ympäristömuuttuja `GOOGLE_SITE_VERIFICATION`.
+4. Julkaise (push `main`-haaraan), odota työnkulun valmistumista ja paina Search Consolessa *Vahvista*.
+5. Valikosta *Sivukartat* → lisää `sitemap.xml` ja *Lähetä*. Etusivun voi pyytää indeksoitavaksi kohdasta *URL-tarkistus* → *Pyydä indeksointia*.
+
+### Bing Webmaster Tools
+
+1. Avaa https://www.bing.com/webmasters ja kirjaudu. Valitse *Lisää sivusto*.
+2. Helpoin tapa: **Tuo Google Search Consolesta**, jolloin vahvistusta ei tarvita.
+3. Muuten valitse vahvistustavaksi **HTML-metatunniste**, kopioi `content`-arvo ja liitä se kohtaan `searchVerification.bing` (`src/lib/site.ts`, tai `BING_SITE_VERIFICATION`). Julkaise ja vahvista.
+4. Lähetä sivukartta `https://7voimaa.github.io/sitemap.xml` (oman domainin jälkeen uusi osoite).
+
+Indeksoituminen kestää tavallisesti muutamasta päivästä pariin viikkoon. Uusi sivusto nousee hauissa vasta, kun siihen on linkkejä muualta: lisää osoite taidesivulle (Google Sites), Instagramiin ja mahdollisiin profiileihin.
+
 ## Paikallinen rakennus ja esikatselu
 
 ```bash
 npm ci                    # kerran
 npm run build:preview     # sivusto (luonnokset mukana) + sovelluksen selainversio -> dist/
 npm run preview           # http://127.0.0.1:4321/seitsemanvoimaa/ (tai SITE_BASE=/ ja osoite http://127.0.0.1:4321/)
-npm run check             # linkit, assetit ja kielirajoitteet
+npm run check             # linkit, assetit, kielirajoitteet ja hakukonetarkistus (SEO)
 npm run shots             # kuvakaappaukset kansioon screenshots/ (esikatselun ollessa käynnissä)
 npm run e2e               # käyttäjäpolun testi (esikatselun ollessa käynnissä)
 npm run build             # julkinen versio ilman luonnoksia (sama, jonka GitHub rakentaa)

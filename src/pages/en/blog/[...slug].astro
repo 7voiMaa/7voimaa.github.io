@@ -4,6 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import { copy } from "../../../lib/copy";
 import { pageUrl } from "../../../lib/i18n";
 import { getPosts, formatDate } from "../../../lib/blog";
+import { postJsonLd } from "../../../lib/seo";
 import ExploreInApp from "../../../components/ExploreInApp.astro";
 
 export async function getStaticPaths() {
@@ -14,7 +15,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const t = copy.en.blog;
 ---
-<Base locale="en" route="blog" title={post.data.title} description={post.data.description} noindex={post.data.draft} hreflang={false}>
+<Base locale="en" route="blog" title={post.data.title} description={post.data.description} noindex={post.data.draft} hreflang={false}
+  ogType="article" publishedTime={post.data.pubDate} modifiedTime={post.data.updatedDate} tags={post.data.tags}
+  jsonLd={postJsonLd({ locale: "en", title: post.data.title, description: post.data.description, path: pageUrl("en", "blog", post.id + "/"), pubDate: post.data.pubDate, updatedDate: post.data.updatedDate, tags: post.data.tags })}>
   <div class="wrap page-head">
     <a class="back-link" href={pageUrl("en", "blog")}>{t.back}</a>
     <div class="meta">{formatDate(post.data.pubDate, "en")}{post.data.draft && <span class="pill">{t.draft}</span>}</div>

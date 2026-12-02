@@ -20,8 +20,9 @@ const fi = {
     artLink: "Karoliina Peippo – ZKP ART, taidesivu",
   },
   rssTitle: "Seitsemän voimaa – blogi",
+  homeTitle: "Seitsemän voimaa · Astrologinen syväanalyysi ja syntymäkartta",
   defaultDescription:
-    "Seitsemän voimaa on suomenkielinen astrologinen syväanalyysi: planeettavoimat, huoneet, arkonit, alkemia, tarot ja okkultinen kammio. Toimii selaimessa ja puhelimessa.",
+    "Astrologinen syväanalyysi suomeksi: syntymäkartta, planeetat ja huoneet, alkemia, hermetismi ja gnostilainen symboliikka. Toimii selaimessa ja puhelimessa.",
   home: {
     eyebrow: "Astrologinen syväanalyysi",
     lead: "Kartta ei ole luettelo ominaisuuksista vaan symbolinen järjestelmä: mitkä voimat siinä toimivat, miten ne liikkuvat ja millainen alkemiallinen työ niiden välillä tapahtuu.",
@@ -75,7 +76,8 @@ const fi = {
   ] as Shot[],
   about: {
     title: "Tietoa",
-    description: "Seitsemän voimaa -sovelluksen periaate: planeetta on voima, merkki on tapa ja huone on kenttä. Sekä tekijän esittely.",
+    seoTitle: "Voima, tapa, kenttä: syntymäkartan lukeminen",
+    description: "Miten syntymäkarttaa luetaan: planeetta on voima, merkki tapa ja huone kenttä. Astrologiaa, hermetismiä, alkemiaa ja gnostilaista symboliikkaa yhdessä järjestelmässä.",
     eyebrow: "Tietoa",
     heading: "Symbolinen järjestelmä, ei luonteenpiirteiden luettelo",
     lead: "Seitsemän voimaa lukee syntymäkarttaa voimien ja prosessin kautta: mikä toimii, millä tavalla ja missä, ja mitä siitä muuttuu.",
@@ -121,7 +123,8 @@ const fi = {
   },
   blog: {
     title: "Blogi",
-    description: "Seitsemän voimaa -blogi: huoneet, planeettavoimat, alkemia, gnostilainen symboliikka ja tarot.",
+    seoTitle: "Blogi: astrologian perusteita ja symboliikkaa",
+    description: "Astrologian perusteita ja syvempää symboliikkaa: syntymäkartta, planeetat, huoneet, alkemia, hermetismi ja gnostilaisuus.",
     heading: "Kirjoituksia voimista",
     leadBefore: "Järjestelmää avataan osa kerrallaan. ",
     rss: "RSS-syöte",
@@ -199,8 +202,9 @@ const en = {
     artLink: "Karoliina Peippo – ZKP ART, art website",
   },
   rssTitle: "Seitsemän voimaa – blog",
+  homeTitle: "Seitsemän voimaa · Astrological deep analysis and birth chart",
   defaultDescription:
-    "Seitsemän voimaa is a Finnish astrological deep analysis: planetary forces, houses, archons, alchemy, tarot and the occult chamber. It runs in the browser and on the phone.",
+    "Astrological deep analysis: birth chart, planets and houses, alchemy, hermeticism and gnostic symbolism. Runs in the browser and on the phone. App text in Finnish.",
   home: {
     eyebrow: "Astrological deep analysis",
     lead: "The chart is not a list of traits but a symbolic system: which forces are at work, how they move, and what alchemical work takes place between them.",
@@ -255,7 +259,8 @@ const en = {
   ] as Shot[],
   about: {
     title: "About",
-    description: "The principle of Seitsemän voimaa: the planet is the force, the sign is the manner, and the house is the field. And a note on the author.",
+    seoTitle: "Force, manner, field: how to read a birth chart",
+    description: "How to read a birth chart: the planet is the force, the sign is the manner, the house is the field. Astrology, hermeticism, alchemy and gnostic symbolism in one system.",
     eyebrow: "About",
     heading: "A symbolic system, not a list of traits",
     lead: "Seitsemän voimaa reads the birth chart through forces and process: what is at work, in what manner and where, and what changes from that.",
@@ -302,7 +307,8 @@ const en = {
   },
   blog: {
     title: "Blog",
-    description: "The Seitsemän voimaa blog: houses, planetary forces, alchemy, gnostic symbolism and tarot.",
+    seoTitle: "Blog: astrology basics and symbolism",
+    description: "Astrology basics and deeper symbolism: the birth chart, planets, houses, alchemy, hermeticism and gnostic thought.",
     heading: "Writing on the forces",
     leadBefore: "The system is opened one piece at a time. ",
     rss: "RSS feed",

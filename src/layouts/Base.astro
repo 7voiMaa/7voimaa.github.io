@@ -1,7 +1,8 @@
 ---
 import "../styles/global.css";
 import { url, APP_URL } from "../lib/url";
-import { brand, LANG_STORAGE_KEY } from "../lib/site";
+import { brand, LANG_STORAGE_KEY, searchVerification } from "../lib/site";
+import { ogImageUrl, jsonLdString } from "../lib/seo";
 import { copy } from "../lib/copy";
 import type { Locale, RouteId } from "../lib/i18n";
 import { pageUrl, localeSwitchUrl, ogLocale, htmlLang } from "../lib/i18n";
@@ -14,6 +15,13 @@ interface Props {
   noindex?: boolean;
   image?: string;
   hreflang?: boolean;
+  /** "article" blogikirjoituksille (lisää article:published_time jne.). */
+  ogType?: "website" | "article";
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  /** Strukturoitu data (schema.org), tulostetaan JSON-LD:nä. */
+  jsonLd?: object | object[];
 }
 const {
   locale = "fi",
@@ -23,12 +31,18 @@ const {
   noindex = false,
   image,
   hreflang = true,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  jsonLd,
 } = Astro.props;
 const t = copy[locale];
 const desc = description ?? t.defaultDescription;
-const fullTitle = title ? `${title} · ${brand.name}` : `${brand.name} · ${locale === "fi" ? brand.taglineFi : brand.taglineEn}`;
+const fullTitle = title ? `${title} · ${brand.name}` : t.homeTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(image ?? url("icon.png"), Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : ogImageUrl(locale);
+const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const nav = [
   { href: pageUrl(locale, "home"), label: t.nav.home, id: "home", on: route === "home", cls: "home" },
   { href: pageUrl(locale, "about"), label: t.nav.about, id: "about", on: route === "about" },
@@ -62,12 +76,28 @@ const enHome = pageUrl("en", "home");
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url("icon-192.png")} />
     <link rel="alternate" type="application/rss+xml" title={t.rssTitle} href={pageUrl(locale, "rss")} />
-    <meta property="og:type" content="website" />
+    {searchVerification.google && <meta name="google-site-verification" content={searchVerification.google} />}
+    {searchVerification.bing && <meta name="msvalidate.01" content={searchVerification.bing} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale(locale)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${brand.name} · ${locale === "fi" ? brand.taglineFi : brand.taglineEn}`} />
+    {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {ogType === "article" && (modifiedTime ?? publishedTime) && <meta property="article:modified_time" content={(modifiedTime ?? publishedTime)!.toISOString()} />}
+    {ogType === "article" && <meta property="article:author" content={brand.author} />}
+    {ogType === "article" && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`${brand.name} · ${locale === "fi" ? brand.taglineFi : brand.taglineEn}`} />
+    {ldBlocks.map((b) => <script type="application/ld+json" set:html={jsonLdString(b)} />)}
   </head>
   <body data-home={route === "home" ? "1" : undefined} data-lang={locale} data-fi-home={fiHome} data-en-home={enHome}>
     <header class="site-header">

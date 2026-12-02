@@ -6,7 +6,7 @@ import { getPosts, formatDate } from "../../lib/blog";
 const posts = await getPosts("fi");
 const t = copy.fi.blog;
 ---
-<Base locale="fi" route="blog" title={t.title} description={t.description}>
+<Base locale="fi" route="blog" title={t.seoTitle} description={t.description}>
   <div class="wrap page-head">
     <p class="eyebrow">{t.title}</p>
     <h1 class="glow-text">{t.heading}</h1>
