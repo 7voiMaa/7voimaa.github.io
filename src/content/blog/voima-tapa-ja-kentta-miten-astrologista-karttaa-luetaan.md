@@ -16,9 +16,7 @@ draft: false
 
 Astrologinen syntymäkartta on kuva taivaankappaleiden sijainneista syntymähetkellä ja -paikassa. Sitä voidaan kuitenkin tarkastella paljon laajemmin kuin pelkkänä planeettojen ja horoskooppimerkkien kokoelmana.
 
-Astrologia rakentuu järjestelmäksi, jossa jokaisella osalla on oma tehtävänsä. Planeetat kuvaavat voimia, merkit niiden ilmenemistapoja ja huoneet elämän alueita, joilla nämä voimat tulevat näkyviksi.
-
-Näiden kolmen ymmärtäminen on avain syntymäkartan lukemiseen.
+Astrologia on järjestelmä, jossa planeetat kuvaavat voimia, merkit niiden ilmenemistapoja ja huoneet elämän alueita, joilla nämä voimat tulevat näkyviksi.
 
 Seitsemän voimaa lähestyy astrologiaa kellokoneistokosmoksena: kokonaisuutena, jossa jokaisella osalla on oma paikkansa, tehtävänsä ja suhteensa muihin osiin. Yksittäinen planeetta ei toimi tyhjiössä, vaan osana suurempaa järjestystä.
 
@@ -47,8 +45,6 @@ Marsin symboliikka syntymäkartalla kertoo, millainen toiminnan ja tahdon periaa
 ## 2. Horoskooppimerkki – tapa
 
 Horoskooppimerkki kuvaa sitä, miten planeetan edustama voima ilmenee.
-
-Sama planeetta voi toimia hyvin eri tavoin riippuen siitä, missä merkissä se sijaitsee.
 
 Esimerkiksi Mars edustaa toimintaa ja tahtoa. Mars Oinaassa, joka on perinteisesti toinen sen kotimerkeistä, voi toimia nopeasti, suoraan ja aloitteellisesti. Mars Skorpionissa, sen toisessa kotimerkissä, toimii sen sijaan syvällisemmin, strategisemmin ja pitkäjänteisemmin.
 
@@ -119,7 +115,7 @@ Planeettojen sijaintien lisäksi on tarkasteltava niiden välisiä kulmasuhteita
 
 Aspektit kuvaavat sitä, miten kartan eri voimat ovat yhteydessä toisiinsa.
 
-Ne voivat tukea, haastaa, täydentää tai jännitteistää toisiaan.
+Ne voivat tukea, haastaa, täydentää toisiaan tai luoda jännitettä toisiinsa.
 
 Esimerkiksi Marsin ja Saturnuksen välinen aspekti yhdistää toiminnan ja rajoittamisen periaatteet. Se voi kuvata tahdon ja kurinalaisuuden välistä suhdetta: miten toiminta kohtaa vastuksen, rakenteen ja kärsivällisyyden vaatimukset.
 
@@ -139,11 +135,9 @@ Karttaa voidaan ajatella kellokoneistona:
 - Aspektit kuvaavat koneiston osien välisiä suhteita.
 - Kauttakulut eli transiitit kuvaavat taivaankappaleiden myöhempää liikettä suhteessa syntymäkarttaan ja ajan muuttuvaa laatua.
 
-Yksittäinen osa ei kerro koko tarinaa. Vasta osien välinen yhteys paljastaa kartan rakenteen.
-
 Tämä ajatus liittyy myös vanhaan mikrokosmos–makrokosmos-periaatteeseen: ihminen nähdään osana suurempaa kosmista järjestystä, jossa samaa rakennetta voidaan tarkastella eri mittakaavoissa.
 
-Hermetismissä tämä ilmaistaan Smaragditaulun ajatuksella, että niin ylhäällä kuin alhaalla: ylhäällä oleva heijastuu alhaalla olevaan. Astrologinen kartta tarjoaa yhden symbolisen tavan tutkia tätä vastaavuutta.
+Hermetismissä tämä ilmaistaan Smaragditaulun ajatuksella: niin ylhäällä kuin alhaalla. Astrologinen kartta tarjoaa yhden symbolisen tavan tutkia tätä vastaavuutta.
 
 ## 7. Astrologian esoteerinen kerros
 
@@ -163,10 +157,8 @@ Klassisessa alkemiallisessa symboliikassa seitsemän perinteistä planeettaa yhd
 
 Nämä vastaavuudet eivät ole vain aineellisia luokituksia. Alkemiallisessa ajattelussa metallit ja planeetat liittyivät myös erilaisiin laatuihin ja muutosprosesseihin.
 
-Tässä avautuu yksi Seitsemän voimaa -sivuston keskeisistä lähtökohdista: astrologisia voimia voidaan tutkia rinnakkain alkemian, hermetismin ja gnostilaisen ajattelun kanssa.
+Seitsemän voimaa -sivustolla astrologisia voimia voidaan tutkia rinnakkain alkemian, hermetismin ja gnostilaisen ajattelun kanssa.
 
 Seitsemän klassista planeettaa muodostavat järjestelmän perustan. Niiden kautta voidaan tarkastella erilaisia kosmisia periaatteita, niiden tasapainoa, vääristymiä ja muuntumista.
-
-Astrologinen kartta ei siis ole vain luettelo ominaisuuksista. Se on symbolinen rakenne, jonka avulla voidaan tutkia voimien toimintaa, niiden välisiä suhteita ja ihmisen paikkaa osana suurempaa kokonaisuutta.
 
 Ensin tunnistetaan voima. Sitten sen toimintatapa. Lopuksi sen kenttä. Näin kellokoneisto alkaa avautua.
