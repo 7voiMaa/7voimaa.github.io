@@ -3,7 +3,7 @@ import { t } from "../../i18n";
 import { NatalWheel, type WheelSel } from "../../components/NatalWheel";
 import { Tag } from "../../components/Tag";
 import { BlogDeeperLink } from "../../components/BlogDeeperLink";
-import { Layout, go, useHash } from "../../components/ui";
+import { Layout, go, goToSettings, useHash } from "../../components/ui";
 import { content } from "../../content";
 import {
   ASPECT_FI,
@@ -71,7 +71,7 @@ export function ChartPage() {
       <Layout title={ui.chart.title}>
         <h1>{ui.chart.title}</h1>
         <p>{need}</p>
-        <button className="btn" onClick={() => go(`/asetukset?seuraava=${encodeURIComponent(returnTo)}`)}>
+        <button className="btn" onClick={() => goToSettings(returnTo)}>
           {ui.chart.enterBirth}
         </button>
       </Layout>

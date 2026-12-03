@@ -139,7 +139,7 @@ export const HOUSES: HouseEntry[] = [
     mind:
       "Tietoisuus vaipuu ajatuksen alle muistiin, tunnelmaan ja kehon vanhaan tietoon. Kaikki mitä ei ole koskaan sanottu on tallessa täällä ja vaikuttaa silti. Tämän huoneen kautta menneisyys ei ole menneisyyttä vaan pohjavettä.",
     cosmic:
-      "IC, Imum Coeli, on taivaan alin piste: kohta, jossa aurinko on keskiyöllä syvimmillään. Hellenistinen nimi Hypogeion tarkoittaa maanalaista. Hermeettisesti tämä on keskitaivaan peilikuva; mitä ylhäällä näytetään, kasvaa täällä juurissa pimeässä.",
+      "Taivaanpohja (IC, lat. Imum Coeli) on taivaan alin piste: kohta, jossa aurinko on keskiyöllä syvimmillään. Hellenistinen nimi Hypogeion tarkoittaa maanalaista. Hermeettisesti tämä on keskitaivaan peilikuva; mitä ylhäällä näytetään, kasvaa täällä juurissa pimeässä.",
     operation: {
       name: "Solutio",
       why: "Solutio liuottaa kiinteän veteen. Juuret ovat jatkuvassa liuotuksessa: suvun kertomukset, kodin tunnelma ja pelot sekoittuvat toisiinsa, kunnes yksittäistä lankaa ei enää erota. Liuotus on kipeää, ja siinä uusi muoto tulee mahdolliseksi.",
@@ -213,7 +213,7 @@ export const HOUSES: HouseEntry[] = [
     mind:
       "Peili löytyy täältä. Se, mitä et näe itsessäsi, tulee vastaan toisessa ihmisessä, usein ärsyttävänä tai ihailtavana. Huone opettaa, että oma kuva täydentyy vasta toisen katseessa.",
     cosmic:
-      "DC, Descendant, on länsipiste, jossa taivaankappaleet laskevat. Hellenistinen nimi Dysis tarkoittaa laskua. Akseli AC–DC on kaiken suhteen perusmuoto: minä ja toinen, yksi ja kaksi. Makrokosmoksessa polariteetti on luomisen mekanismi.",
+      "Laskumerkki eli descendentti (DC) on läntinen horisonttipiste, jossa taivaankappaleet laskevat. Hellenistinen nimi Dysis tarkoittaa laskua. Akseli AC–DC on kaiken suhteen perusmuoto: minä ja toinen, yksi ja kaksi. Makrokosmoksessa polariteetti on luomisen mekanismi.",
     operation: {
       name: "Coniunctio",
       why: "Coniunctio yhdistää kaksi vastakkaista. Kumpikaan ei häviä: ne muodostavat kolmannen, jota kumpikaan ei voisi yksin olla. Seitsemäs huone on alkemian hääkammio.",
@@ -236,7 +236,7 @@ export const HOUSES: HouseEntry[] = [
     mind:
       "Kohtaaminen sen kanssa, minkä tietoisuus on pitänyt poissa, tapahtuu täällä: pelon, halun ja vallan alkukuvat nousevat esiin. Mieli joutuu katsomaan sitä, mistä on kääntynyt pois, ja huomaa ettei katse tapa.",
     cosmic:
-      "Seitsemännen jälkeen tuleva kahdeksas on kynnys: toisen kohtaamista seuraa se, mikä on yhteistä ja jonka kohtalo ei ole kenenkään yksin. Kokomerkkijärjestelmässä kahdeksas merkki on aversiossa nousevaan: se ei näe ascendanttia, ja sen asiat saapuvat ilman että ihminen on niitä valinnut. Makrokosmoksessa tämä on kuoleman ja uudelleen syntymisen portti, jonka läpi muoto purkautuu ja aine palaa kiertoon.",
+      "Seitsemännen jälkeen tuleva kahdeksas on kynnys: toisen kohtaamista seuraa se, mikä on yhteistä ja jonka kohtalo ei ole kenenkään yksin. Kokomerkkijärjestelmässä kahdeksas merkki on aversiossa nousevaan: se ei näe nousumerkkiä, ja sen asiat saapuvat ilman että ihminen on niitä valinnut. Makrokosmoksessa tämä on kuoleman ja uudelleen syntymisen portti, jonka läpi muoto purkautuu ja aine palaa kiertoon.",
     operation: {
       name: "Mortificatio",
       why: "Mortificatio on aineen kuolema: musta vaihe, jossa muoto menettää elämänsä, jotta ainesta voi tulla jotakin muuta. Kahdeksannessa huoneessa kuolema ei ole vertauskuva vaan kokemus: suhde päättyy, rooli kuolee, ruumis kohtaa rajansa. Alkemisti ei kierrä mustaa vaihetta; hän tietää, että valkoinen seuraa sitä.",
@@ -285,7 +285,7 @@ export const HOUSES: HouseEntry[] = [
     mind:
       "Vastuu siitä, mitä oma näkemys saa aikaan, ratkeaa täällä. Pelkkä sisäinen valo ei riitä, vaan sen on tultava näkyviin muodossa, joka kestää sekä kiitoksen että arvostelun.",
     cosmic:
-      "MC, Medium Coeli, on keskitaivas: kohta, jossa aurinko on päivällä korkeimmillaan. Hellenistinen nimi Mesouranēma sanoo saman. Hermeettisesti tämä on pylväs, jonka juuri on IC:ssä ja huippu taivaan kannessa; mitä juurissa tehdään, tulee täällä näkyviin.",
+      "Keskitaivas (MC, lat. Medium Coeli) on kohta, jossa aurinko on päivällä korkeimmillaan. Hellenistinen nimi Mesouranēma sanoo saman. Hermeettisesti tämä on pylväs, jonka juuri on taivaanpohjassa ja huippu taivaan kannessa; mitä juurissa tehdään, tulee täällä näkyviin.",
     operation: {
       name: "Projectio",
       why: "Projectio on alkemian loppuhetki: kivi heitetään epäjalon metallin päälle ja se muuttuu kullaksi. Kymmenes huone on tämä heitto: teko, jossa hiljaisuudessa tehty työ osuu maailmaan.",
@@ -430,7 +430,7 @@ export const HOUSES_INTRO: HouseIntroBlock[] = [
     title: "Neljä kulmaa, risti",
     tag: "astrologinen",
     paragraphs: [
-      "AC, ascendant, on itäinen horisonttipiste: kohta, jossa taivas nousee ja ihminen astuu näkyviin. Se avaa 1. huoneen. IC, Imum Coeli, on taivaan alin piste ja neljännen huoneen kärki. DC, descendant, on läntinen horisonttipiste, seitsemännen huoneen kärki. MC, Medium Coeli, on keskitaivas ja kymmenennen huoneen kärki.",
+      "Nousumerkki eli askendentti (AC) on itäinen horisonttipiste: kohta, jossa taivas nousee ja ihminen astuu näkyviin. Se avaa 1. huoneen. Taivaanpohja (IC, lat. Imum Coeli) on taivaan alin piste ja neljännen huoneen kärki. Laskumerkki eli descendentti (DC) on läntinen horisonttipiste, seitsemännen huoneen kärki. Keskitaivas (MC, lat. Medium Coeli) on kymmenennen huoneen kärki.",
       "Kulmat muodostavat ristin. Vaaka-akseli AC–DC on minän ja toisen akseli. Pystyakseli IC–MC on juuren ja teon akseli. Risti on koko kartan kehys: kaikki muu ripustuu siihen.",
     ],
   },

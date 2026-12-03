@@ -1,5 +1,5 @@
 import { HeptagramMark } from "../../components/Atmosphere";
-import { Layout, go } from "../../components/ui";
+import { Layout, go, goToSettings } from "../../components/ui";
 import { t } from "../../i18n";
 import { getOwnProfile, isProfileComplete } from "../../lib/storage";
 
@@ -19,7 +19,7 @@ export function HomePage() {
             {m.home.enter}
           </button>
           {!ready && (
-            <button className="btn ghost" type="button" onClick={() => go("/asetukset")}>
+            <button className="btn ghost" type="button" onClick={() => goToSettings()}>
               {m.home.setProfile}
             </button>
           )}

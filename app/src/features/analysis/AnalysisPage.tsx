@@ -1,5 +1,5 @@
 import { t } from "../../i18n";
-import { Layout, go } from "../../components/ui";
+import { Layout, go, goToSettings } from "../../components/ui";
 import { composeAnalysis, analysisToText } from "./compose";
 import { useOwnTransits } from "../../lib/hooks";
 import { shareOrDownload } from "../../lib/export";
@@ -13,7 +13,7 @@ export function AnalysisPage() {
       <Layout title={ui.analysis.title}>
         <h1>{ui.analysis.title}</h1>
         <p>{ui.analysis.needOwn}</p>
-        <button className="btn" onClick={() => go("/asetukset")}>
+        <button className="btn" onClick={() => goToSettings()}>
           {ui.chart.openSettings}
         </button>
       </Layout>

@@ -18,6 +18,45 @@ export function go(path: string): void {
   window.location.hash = path.startsWith("/") ? path : "/" + path;
 }
 
+/** Sovelluksen nykyinen hash-polku ilman # ja kyselyä. */
+export function currentPath(): string {
+  const raw = window.location.hash.slice(1) || "/";
+  const path = raw.split("?")[0] || "/";
+  return path.startsWith("/") ? path : "/" + path;
+}
+
+/**
+ * Kyselyparametrit hashista (esim. #/asetukset?seuraava=/huoneet).
+ * Jos kysely on vahingossa päätynyt osoitteen search-osaan, luetaan se sieltä.
+ */
+export function hashSearchParams(): URLSearchParams {
+  const raw = window.location.hash.startsWith("#")
+    ? window.location.hash.slice(1)
+    : window.location.hash;
+  const qIndex = raw.indexOf("?");
+  if (qIndex >= 0) return new URLSearchParams(raw.slice(qIndex + 1));
+  return new URLSearchParams(window.location.search);
+}
+
+/** Turvallinen paluupolku asetusten seuraava-parametrista, tai null. */
+export function returnTarget(): string | null {
+  const next = hashSearchParams().get("seuraava");
+  if (!next) return null;
+  if (!next.startsWith("/") || next.startsWith("//") || next.includes("://")) return null;
+  if (next.includes("\\") || next.includes("\n") || next.includes("\r")) return null;
+  return next;
+}
+
+/** Avaa asetukset ja liittää paluupolun, jotta tallennus palauttaa sinne. */
+export function goToSettings(returnTo?: string): void {
+  const target = returnTo ?? currentPath();
+  if (target && target !== "/asetukset" && !target.startsWith("/asetukset?")) {
+    go(`/asetukset?seuraava=${encodeURIComponent(target)}`);
+  } else {
+    go("/asetukset");
+  }
+}
+
 export function Tag({ kind }: { kind: KnowledgeKind }) {
   const meta = knowledgeTag[kind];
   const label = t().tags[kind];
@@ -69,7 +108,7 @@ export function Layout({
             <small>{subtitle ?? m.app.subtitle}</small>
           </div>
         </div>
-        <button className="icon-btn" aria-label={m.nav.settings} onClick={() => go("/asetukset")}>
+        <button className="icon-btn" aria-label={m.nav.settings} onClick={() => goToSettings()}>
           ⚙
         </button>
       </header>
@@ -112,7 +151,8 @@ export function Layout({
                 className="row"
                 onClick={() => {
                   setMore(false);
-                  go(href);
+                  if (href === "/asetukset") goToSettings();
+                  else go(href);
                 }}
               >
                 {label}

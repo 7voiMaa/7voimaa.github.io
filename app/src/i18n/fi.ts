@@ -167,10 +167,10 @@ export const fi = {
     tz: "Aikavyöhyke",
     houseSystem: "Huonejärjestelmä",
     houseWhole: "Kokomerkkihuoneet",
-    houseEqual: "Equal-huoneet",
-    housePlacidus: "Placidus-huoneet",
+    houseEqual: "Yhtäläiset huoneet",
+    housePlacidus: "Placiduksen huoneet",
     houseHint:
-      "Oletus on kokomerkki, joka on varhaisen hellenistisen käytännön mukainen. Equal ja Placidus ovat kvadranttijärjestelmiä. Valinta vaikuttaa huoneisiin, ei planeettojen merkkeihin.",
+      "Oletus on kokomerkki, joka on varhaisen hellenistisen käytännön mukainen. Yhtäläiset huoneet ja Placiduksen huoneet ovat kvadranttijärjestelmiä. Valinta vaikuttaa huoneisiin, ei planeettojen merkkeihin.",
     saved: "Oma profiili tallennettiin.",
     incomplete: "Lisää ainakin päivämäärä ja paikka.",
     lmtHint:
@@ -204,7 +204,7 @@ export const fi = {
     retrograde: "perääntyvä",
     elements: "Elementtitasapaino",
     modalities: "Modaliteetit",
-    aspects: "Major-aspektit",
+    aspects: "Suuret aspektit",
     placements: "Sijainnit",
     applying: "lähestyvä",
     separating: "etääntyvä",

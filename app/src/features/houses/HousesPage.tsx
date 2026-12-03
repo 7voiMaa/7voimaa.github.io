@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Layout, Tag, go, useHash } from "../../components/ui";
+import { Layout, Tag, goToSettings, useHash } from "../../components/ui";
 import { content } from "../../content";
 import { ANGLE_INFO, HOUSES, SIGN_NOTE, type HouseEntry } from "../../content/fi/houses";
 import { t } from "../../i18n";
@@ -59,7 +59,7 @@ export function HousesPage() {
         {!chart && (
           <div className="notice">
             {m.needProfile}{" "}
-            <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => go("/asetukset")}>
+            <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => goToSettings()}>
               {m.openSettings}
             </button>
           </div>

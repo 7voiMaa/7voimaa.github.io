@@ -9,11 +9,11 @@ export const METHODOLOGY_SECTIONS = [
   },
   {
     title: "Huoneet",
-    body: "Oletus on kokomerkki (whole sign): nousumerkki on 1. huone kokonaan. Vaihtoehtoina equal (30° noususta) ja Placidus. Placidus ei ole määriteltävissä kaikilla napapiirin läheisillä leveysasteilla; tällöin käytetään equal-järjestelmää ja siitä kerrotaan. Ilman kellonaikaa nousua ja huoneita ei näytetä, ja keskipäivää käytetään vain planeettojen merkkien laskentaan. Huoneet-osio lukee kaksitoista paikkaa hellenistisen, hermeettisen, alkemiallisen ja gnostilaisen perinteen kautta; hellenistiset nimet ja planeettojen ilot ovat perinnettä, alkemialliset operaatiot ja gnostilainen luenta tämän teoksen kytkentöjä.",
+    body: "Oletus on kokomerkki: nousumerkki on 1. huone kokonaan. Vaihtoehtoina yhtäläiset huoneet (30° noususta) ja Placiduksen huoneet. Placiduksen huoneita ei voi laskea kaikilla napapiirin läheisillä leveysasteilla; tällöin käytetään yhtäläisiä huoneita ja siitä kerrotaan. Ilman kellonaikaa nousua ja huoneita ei näytetä, ja keskipäivää käytetään vain planeettojen merkkien laskentaan. Huoneet-osio lukee kaksitoista paikkaa hellenistisen, hermeettisen, alkemiallisen ja gnostilaisen perinteen kautta; hellenistiset nimet ja planeettojen ilot ovat perinnettä, alkemialliset operaatiot ja gnostilainen luenta tämän teoksen kytkentöjä.",
   },
   {
     title: "Aspektit ja arvot",
-    body: "Major-aspektit: konjunktio, sekstiili, neliö, kolmio, oppositio, perinteisin orbein (valoja hieman leveämmin). Kotiarvo, ylennys, vastakoti ja lankeemus noudattavat ptolemaiolais-hellenististä kaavaa. Ulkoplaneettojen hallintoja ei aseteta klassisten merkkien päälle.",
+    body: "Suuret aspektit: konjunktio, sekstiili, neliö, kolmio, oppositio, perinteisin orbein (valoja hieman leveämmin). Kotiarvo, ylennys, vastakoti ja lankeemus noudattavat ptolemaiolais-hellenististä kaavaa. Ulkoplaneettojen hallintoja ei aseteta klassisten merkkien päälle.",
   },
   {
     title: "Merkinnät",

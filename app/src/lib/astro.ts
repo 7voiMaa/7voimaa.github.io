@@ -24,8 +24,8 @@ export type HouseSystem = "whole" | "equal" | "placidus";
 
 export const HOUSE_SYSTEM_FI: Record<HouseSystem, string> = {
   whole: "Kokomerkkihuoneet",
-  equal: "Equal-huoneet",
-  placidus: "Placidus-huoneet",
+  equal: "Yhtäläiset huoneet",
+  placidus: "Placiduksen huoneet",
 };
 
 
@@ -231,7 +231,7 @@ export function computeHouses(
         requested: "placidus",
         cusps,
         fallbackNote:
-          "Placidus-huoneet eivät ole määriteltävissä tällä leveysasteella (napapiirin läheisyys). Käytössä on equal-järjestelmä.",
+          "Placiduksen huoneet eivät ole määriteltävissä tällä leveysasteella (napapiirin läheisyys). Käytössä ovat yhtäläiset huoneet.",
       },
     };
   }

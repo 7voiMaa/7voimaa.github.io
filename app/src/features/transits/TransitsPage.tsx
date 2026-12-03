@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Layout, Tag, go } from "../../components/ui";
+import { Layout, Tag, goToSettings } from "../../components/ui";
 import { t } from "../../i18n";
 import {
   ASPECT_FI,
@@ -68,7 +68,7 @@ export function TransitsPage() {
       {!natal && (
         <p>
           {m.transits.noNatal}{" "}
-          <button className="btn ghost" onClick={() => go("/asetukset")}>
+          <button className="btn ghost" onClick={() => goToSettings()}>
             {m.chart.openSettings}
           </button>
         </p>
