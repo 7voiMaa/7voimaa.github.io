@@ -1,5 +1,5 @@
 ---
-import { brand, formConfig, formIsConfigured } from "../lib/site";
+import { formConfig, formIsConfigured } from "../lib/site";
 import { copy } from "../lib/copy";
 import { pageUrl, type Locale } from "../lib/i18n";
 
@@ -34,7 +34,7 @@ const configured = formIsConfigured();
   </div>
   <p class="fineprint">{t.privacy} <a href={pageUrl(locale, "privacy")}>{t.privacyLink}</a>.</p>
 </form>
-<script is:inline define:vars={{ mail: brand.contactEmail, msg: { submit: t.submit, sending: t.sending, success: t.success, error: t.error, notActive: t.notActive } }}>
+<script is:inline define:vars={{ msg: { submit: t.submit, sending: t.sending, success: t.success, error: t.error, notActive: t.notActive } }}>
   (function () {
     var form = document.querySelector(".feedback-form");
     if (!form) return;
@@ -44,11 +44,7 @@ const configured = formIsConfigured();
       ev.preventDefault();
       if (form.getAttribute("data-configured") !== "1") {
         status.className = "status err";
-        status.textContent = msg.notActive + " ";
-        var a = document.createElement("a");
-        a.href = "mailto:" + mail;
-        a.textContent = mail;
-        status.appendChild(a);
+        status.textContent = msg.notActive;
         return;
       }
       status.textContent = "";

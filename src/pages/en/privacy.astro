@@ -1,13 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import raw from "../../data/tietosuoja-lahde.html?raw";
-import { formConfig, injectContactEmail } from "../../lib/site";
+import { formConfig, injectFeedbackUrl } from "../../lib/site";
 import { copy } from "../../lib/copy";
+import { pageUrl } from "../../lib/i18n";
 
 function article(id: string): string {
   const m = raw.match(new RegExp(`<article id="${id}"[^>]*>([\\s\\S]*?)</article>`));
   if (!m) throw new Error("tietosuoja-lahde.html: article " + id + " puuttuu");
-  return injectContactEmail(m[1]);
+  return injectFeedbackUrl(m[1], pageUrl("en", "feedback"));
 }
 const en = article("en");
 const t = copy.en.privacy;

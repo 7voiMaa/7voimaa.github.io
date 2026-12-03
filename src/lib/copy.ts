@@ -17,7 +17,6 @@ const fi = {
   },
   footer: {
     noTracking: "Sivusto ei käytä evästeitä eikä seurantaa.",
-    artLink: "Karoliina Peippo – ZKP ART, taidesivu",
   },
   rssTitle: "Seitsemän voimaa – blogi",
   homeTitle: "Seitsemän voimaa · Astrologinen syväanalyysi ja syntymäkartta",
@@ -116,7 +115,7 @@ const fi = {
       "Planeettojen paikat lasketaan tähtitieteellisestä ephemeriksestä tropisessa eläinradassa. Huoneet lasketaan oletuksena kokomerkkijärjestelmällä, ja vaihtoehtoina ovat tasainen jako ja Placidus. Pienet merkinnät tekstien yhteydessä kertovat, millä äänellä kukin jakso puhuu: Lähde, Havainto, Perinne, Myytti, Alkemia, Tulkinta tai Synteesi.",
     authorTitle: "Tekijä",
     authorBodyBefore: "Sovelluksen on tehnyt ",
-    authorBodyAfter: ", itseoppinut taiteilija Ruokolahdelta. Taide ja muut työt: ",
+    authorBodyAfter: ", itseoppinut taiteilija Ruokolahdelta.",
     blogTitle: "Blogi",
     blogBody: "Blogissa sovelluksen järjestelmää avataan osa kerrallaan, huone huoneelta ja voima voimalta. ",
     blogLink: "Siirry blogiin →",
@@ -169,7 +168,7 @@ const fi = {
     success: "Kiitos. Viestisi on lähtenyt perille.",
     error: "Lähetys ei onnistunut. Kokeile hetken kuluttua uudelleen.",
     notActive:
-      "Palautelaatikko avataan pian. Viestiä ei vielä lähetetty. Voit kirjoittaa osoitteeseen",
+      "Palautelaatikko avataan pian. Viestiä ei vielä lähetetty.",
     privacy:
       "Viesti kulkee Formward-palvelun kautta, joka säilyttää lähetykset Euroopan unionissa. Lue",
     privacyLink: "tietosuojaseloste",
@@ -199,7 +198,6 @@ const en = {
   },
   footer: {
     noTracking: "This site uses no cookies and no tracking.",
-    artLink: "Karoliina Peippo – ZKP ART, art website",
   },
   rssTitle: "Seitsemän voimaa – blog",
   homeTitle: "Seitsemän voimaa · Astrological deep analysis and birth chart",
@@ -300,7 +298,7 @@ const en = {
       "Planetary positions are calculated from an astronomical ephemeris in the tropical zodiac. Houses are calculated by whole-sign houses by default, with equal houses and Placidus as alternatives. Small marks beside the texts tell in which voice each passage speaks: Source, Observation, Tradition, Myth, Alchemy, Interpretation or Synthesis.",
     authorTitle: "The author",
     authorBodyBefore: "The app was made by ",
-    authorBodyAfter: ", a self-taught artist from Ruokolahti, Finland. Art and other work: ",
+    authorBodyAfter: ", a self-taught artist from Ruokolahti, Finland.",
     blogTitle: "Blog",
     blogBody: "The blog opens the system's layers one piece at a time, house by house and force by force. ",
     blogLink: "Go to the blog →",
@@ -353,7 +351,7 @@ const en = {
     success: "Thank you. Your message has been sent.",
     error: "The message could not be sent. Please try again in a moment.",
     notActive:
-      "The feedback box opens soon. Your message was not sent. You can write to",
+      "The feedback box opens soon. Your message was not sent.",
     privacy: "Messages travel through Formward, which stores submissions in the European Union. Read the",
     privacyLink: "privacy policy",
     honeypot: "Leave this field empty",

@@ -50,9 +50,9 @@ const need = await p.evaluate(() => document.body.innerText);
 ok(need.includes("Saturnus") && need.includes("syntymätiedot"), "karttalinkki ilman profiilia kehottaa syöttämään syntymätiedot");
 
 await p.goto(SITE, { waitUntil: "networkidle0" });
-const art = await p.$("footer a.art-link");
-const artInfo = art && await p.evaluate((a) => ({ text: a.textContent, href: a.getAttribute("href"), target: a.getAttribute("target"), rel: a.getAttribute("rel") }), art);
-ok(!!artInfo && artInfo.text.includes("ZKP ART") && artInfo.target === "_blank" && (artInfo.rel || "").includes("noopener"), "footerssa on taidesivun linkki uuteen välilehteen: " + JSON.stringify(artInfo));
+ok(!(await p.$("footer a.art-link")), "footerssa ei ole taidesivun linkkiä");
+const leaked = await p.evaluate(() => /mailto:|sites\.google\.com/i.test(document.documentElement.innerHTML));
+ok(!leaked, "etusivulla ei näy sähköpostia eikä taidesivun osoitetta");
 
 await p.goto(SITE, { waitUntil: "networkidle0" });
 const enLink = await p.$('.lang-switch a[data-set-lang="en"]');

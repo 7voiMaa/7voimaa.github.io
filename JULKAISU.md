@@ -116,5 +116,5 @@ Androidin oma build (`npm run build` sovelluskansiossa) käyttää edelleen olet
 ## Huomioita
 
 - Selainversio tallentaa syntymätiedot vain käyttäjän selaimeen (localStorage). Sivusto ei käytä evästeitä eikä analytiikkaa. Kielivalinta tallentuu samoin paikallisesti, eikä sitä lähetetä minnekään.
-- Julkinen yhteyssähköposti on `brand.contactEmail` tiedostossa `src/lib/site.ts` (nykyisin ***REMOVED***). Tietosuojaseloste täyttää sen merkkijonosta `{{CONTACT_EMAIL}}`.
+- Sähköpostiosoitetta ei näytetä sivustolla. Tietosuojaselosteen yhteydenotot ohjataan palautelomakkeeseen (`{{FEEDBACK_URL}}`). Lomake näyttää toistaiseksi ilmoituksen, että palautelaatikko avataan pian.
 - Selainversion voi lisätä puhelimen kotinäytölle (PWA-manifesti mukana, ei offline-välimuistia).

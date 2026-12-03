@@ -58,7 +58,7 @@ if (r.status !== 0) process.exit(r.status ?? 1);
     inLanguage: "fi",
     image: iconUrl,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    author: { "@type": "Person", "@id": `${origin}${base}/#karoliina-peippo`, name: APP_SEO.author, url: APP_SEO.authorUrl },
+    author: { "@type": "Person", "@id": `${origin}${base}/#karoliina-peippo`, name: APP_SEO.author, url: `${origin}${base}/tietoa/` },
   };
   const head = [
     `<meta name="description" content="${esc(APP_SEO.description)}" />`,

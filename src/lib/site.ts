@@ -1,13 +1,10 @@
-/** Sivuston nimi, yhteystiedot ja lomake yhdessä paikassa — brändin vaihto myöhemmin vain tästä. */
+/** Sivuston nimi ja lomake yhdessä paikassa — brändin vaihto myöhemmin vain tästä. */
 
 export const brand = {
   name: "Seitsemän voimaa",
   taglineFi: "Astrologinen syväanalyysi",
   taglineEn: "Astrological deep analysis",
   author: "Karoliina Peippo",
-  artName: "ZKP ART",
-  artUrl: "",
-  contactEmail: "***REMOVED***",
 } as const;
 
 /**
@@ -27,10 +24,9 @@ export function formIsConfigured(): boolean {
 }
 
 
-/** Korvaa tietosuojaselosteen {{CONTACT_EMAIL}} mailto-linkillä. */
-export function injectContactEmail(html: string): string {
-  const email = brand.contactEmail;
-  return html.replaceAll("{{CONTACT_EMAIL}}", `<a href="mailto:${email}">${email}</a>`);
+/** Korvaa tietosuojaselosteen {{FEEDBACK_URL}} palautelomakkeen osoitteella. */
+export function injectFeedbackUrl(html: string, href: string): string {
+  return html.replaceAll("{{FEEDBACK_URL}}", href);
 }
 
 /**

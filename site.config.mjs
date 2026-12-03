@@ -10,5 +10,4 @@ export const APP_SEO = {
   description:
     "Laske syntymäkartta ja lue se voimien, merkkien ja huoneiden kautta: astrologia, alkemia, hermetismi, gnostilainen symboliikka ja tarot. Toimii selaimessa ja puhelimessa.",
   author: "Karoliina Peippo",
-  authorUrl: "",
 };

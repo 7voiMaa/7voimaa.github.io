@@ -24,7 +24,7 @@ const ids = () => ({
   person: absUrl(pageUrl("fi", "home")) + "#karoliina-peippo",
 });
 
-const personRef = () => ({ "@type": "Person", "@id": ids().person, name: brand.author, url: brand.artUrl });
+const personRef = () => ({ "@type": "Person", "@id": ids().person, name: brand.author, url: absUrl(pageUrl("fi", "about")) });
 const orgRef = () => ({ "@type": "Organization", "@id": ids().org, name: brand.name });
 
 /** Etusivun tietorakenne: WebSite + Organization + Person. */
@@ -58,8 +58,7 @@ export function homeJsonLd(locale: Locale) {
         "@type": "Person",
         "@id": i.person,
         name: brand.author,
-        url: brand.artUrl,
-        sameAs: [brand.artUrl],
+        url: absUrl(pageUrl("fi", "about")),
         worksFor: { "@id": i.org },
       },
     ],
