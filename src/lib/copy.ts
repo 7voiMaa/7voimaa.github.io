@@ -103,7 +103,7 @@ const fi = {
     alchemyD: " näkee kartan laboratoriona. Voimia ei tuhota, vaan niiden vääristymä tunnistetaan ja muunnetaan.",
     gnostic: "Gnostilainen symboliikka",
     gnosticD:
-      " nojaa Johanneksen apokryfiin ja Nag Hammadin kirjoituksiin. Seitsemän valtaa eli arkonit tulevat tietoisuuteen, jotta voimme irrottaa otteen niistä ja ne meistä. Ne liukenevat.",
+      " nojaa Johanneksen apokryfiin ja Nag Hammadin kirjoituksiin.",
     occult: "Okkultinen planeettavastaavuuksien järjestelmä",
     occultD: " tuo mukaan planeettataulut, sinetit, planeettatunnit, rituaalit ja meditaatiot.",
     appTitle: "Sovellus selaimessa",
@@ -286,7 +286,7 @@ const en = {
     alchemyD: " sees the chart as a laboratory. Forces are not destroyed; their distortion is recognised and transmuted.",
     gnostic: "Gnostic symbolism",
     gnosticD:
-      " rests on the Apocryphon of John and the Nag Hammadi writings. The seven authorities, the archons, come into awareness so that we can release our grip on them and they on us. They dissolve.",
+      " rests on the Apocryphon of John and the Nag Hammadi writings.",
     occult: "The occult system of planetary correspondences",
     occultD: " brings in the planetary squares, seals, planetary hours, rituals and meditations.",
     appTitle: "The app in the browser",
