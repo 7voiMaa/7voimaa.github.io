@@ -115,6 +115,6 @@ Androidin oma build (`npm run build` sovelluskansiossa) käyttää edelleen olet
 
 ## Huomioita
 
-- Selainversio tallentaa syntymätiedot vain käyttäjän selaimeen (localStorage). Sivusto ei käytä evästeitä eikä analytiikkaa. Kielivalinta tallentuu samoin paikallisesti, eikä sitä lähetetä minnekään.
+- Selainversio tallentaa syntymätiedot vain käyttäjän selaimeen (localStorage). Sivusto ei käytä evästeitä. Käyntitilastot kerätään nimettömästi GoatCounter-palvelulla, eikä henkilötietoja tai IP-osoitteita tallenneta. Kielivalinta tallentuu samoin paikallisesti, eikä sitä lähetetä minnekään.
 - Sähköpostiosoitetta ei näytetä sivustolla. Tietosuojaselosteen yhteydenotot ohjataan palautelomakkeeseen (`{{FEEDBACK_URL}}`). Lomake näyttää toistaiseksi ilmoituksen, että palautelaatikko avataan pian.
 - Selainversion voi lisätä puhelimen kotinäytölle (PWA-manifesti mukana, ei offline-välimuistia).

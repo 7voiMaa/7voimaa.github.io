@@ -16,7 +16,7 @@ const fi = {
     openApp: "Avaa sovellus",
   },
   footer: {
-    noTracking: "Sivusto ei käytä evästeitä eikä seurantaa.",
+    noTracking: "Sivusto ei käytä evästeitä. Käyntitilastot ovat nimettömiä.",
   },
   rssTitle: "Seitsemän voimaa – blogi",
   homeTitle: "Seitsemän voimaa · Astrologinen syväanalyysi ja syntymäkartta",
@@ -137,13 +137,15 @@ const fi = {
   privacy: {
     title: "Tietosuojaseloste",
     description:
-      "Seitsemän voimaa -sovelluksen ja -sivuston tietosuojaseloste: tiedot tallentuvat vain laitteelle, ei seurantaa, ei evästeitä.",
+      "Seitsemän voimaa -sovelluksen ja -sivuston tietosuojaseloste: tiedot tallentuvat vain laitteelle, evästeitä ei käytetä, käyntitilastot ovat nimettömiä.",
     eyebrow: "Tietosuoja",
     heading: "Tietosuojaseloste",
     lead: "Tiedot pysyvät laitteellasi.",
     siteTitle: "11. Verkkosivusto ja selainversio",
     siteBody:
-      "Tämä verkkosivusto ei käytä evästeitä, analytiikkaa, mainoksia eikä muuta seurantaa, eikä sivuille ole upotettu kolmansien osapuolten seuranta- tai mainospalveluita. Selainversion kielen valinta tallentuu vain selaimesi paikalliseen tallennustilaan (localStorage), eikä sitä lähetetä minnekään. Selainversio toimii samoin kuin Android-sovellus: syntymätiedot tallentuvat vain selaimesi paikalliseen tallennustilaan, ja ne voi poistaa tyhjentämällä selaimen sivustotiedot. Sivusto on julkaistu GitHub Pages -palvelussa, ja palvelun tarjoaja voi käsitellä sivuston avaamiseen liittyviä teknisiä palvelinlokeja omien ehtojensa mukaisesti. Kehittäjä ei saa näitä tietoja käyttöönsä.",
+      "Tämä verkkosivusto ei käytä evästeitä eikä mainoksia. Selainversion kielen valinta tallentuu vain selaimesi paikalliseen tallennustilaan (localStorage), eikä sitä lähetetä minnekään. Selainversio toimii samoin kuin Android-sovellus: syntymätiedot tallentuvat vain selaimesi paikalliseen tallennustilaan, ja ne voi poistaa tyhjentämällä selaimen sivustotiedot. Sivusto on julkaistu GitHub Pages -palvelussa, ja palvelun tarjoaja voi käsitellä sivuston avaamiseen liittyviä teknisiä palvelinlokeja omien ehtojensa mukaisesti. Kehittäjä ei saa näitä tietoja käyttöönsä.",
+    statsBody:
+      "Sivusto kerää nimettömiä käyntitilastoja GoatCounter-palvelulla. Evästeitä ei käytetä, eikä henkilötietoja tai IP-osoitteita tallenneta.",
     formTitle: "12. Palautelomake",
     formBody1:
       "Jos lähetät viestin palautelomakkeella, viesti sekä vapaaehtoisesti antamasi nimi ja sähköpostiosoite välittyvät Formward-palvelun (EGF Group AB, Tukholma, Ruotsi) kautta kehittäjän sähköpostiin. Formward käsittelee lähetykset rekisterinpitäjän toimeksiannosta ja säilyttää ne Euroopan unionissa (palvelimet Ruotsissa). Ilmaisella tilillä lähetykset säilyvät Formwardin hallintanäkymässä 30 päivää. Kehittäjä säilyttää saapuneet viestit niin kauan kuin niihin vastaaminen tai sivuston kehittäminen sitä edellyttää, ja poistaa ne sen jälkeen.",
@@ -197,7 +199,7 @@ const en = {
     openApp: "Open the app",
   },
   footer: {
-    noTracking: "This site uses no cookies and no tracking.",
+    noTracking: "This site uses no cookies. Visit statistics are anonymous.",
   },
   rssTitle: "Seitsemän voimaa – blog",
   homeTitle: "Seitsemän voimaa · Astrological deep analysis and birth chart",
@@ -320,13 +322,15 @@ const en = {
   privacy: {
     title: "Privacy policy",
     description:
-      "Privacy policy for the Seitsemän voimaa app and website: data stays on the device, no tracking, no cookies.",
+      "Privacy policy for the Seitsemän voimaa app and website: data stays on the device, no cookies, anonymous visit statistics.",
     eyebrow: "Privacy",
     heading: "Privacy policy",
     lead: "Your data stays on your device.",
     siteTitle: "11. Website and browser version",
     siteBody:
-      "This website uses no cookies, analytics, advertising or other tracking, and embeds no third-party tracking or advertising services. The language choice for the website is stored only in your browser's local storage (localStorage) and is not sent anywhere. The browser version works like the Android app: birth data is stored only in your browser's local storage and can be removed by clearing the site data in your browser. The site is hosted on GitHub Pages, and the hosting provider may process technical server logs related to loading the site under its own terms. The developer does not receive this information.",
+      "This website uses no cookies and no advertising. The language choice for the website is stored only in your browser's local storage (localStorage) and is not sent anywhere. The browser version works like the Android app: birth data is stored only in your browser's local storage and can be removed by clearing the site data in your browser. The site is hosted on GitHub Pages, and the hosting provider may process technical server logs related to loading the site under its own terms. The developer does not receive this information.",
+    statsBody:
+      "The site collects anonymous visit statistics with GoatCounter. No cookies are used, and no personal data or IP addresses are stored.",
     formTitle: "12. Feedback form",
     formBody1:
       "If you send a message through the feedback form, the message and any name and email address you choose to give are passed through Formward (EGF Group AB, Stockholm, Sweden) to the developer's email. Formward processes submissions on the controller's instructions and stores them in the European Union (servers in Sweden). On the free plan, submissions remain in Formward's dashboard for 30 days. The developer keeps received messages for as long as answering them or developing the site requires, and deletes them afterwards.",
