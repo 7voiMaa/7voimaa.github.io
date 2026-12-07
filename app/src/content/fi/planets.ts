@@ -170,7 +170,7 @@ export const PLANET_DOCS: PlanetDoc[] = [
       { tradition: "Agrippa ja perinteiset listat", kind: "astrologinen", text: "Auringon väri on kulta ja kirkas keltainen." },
     ],
     blocks: [
-      { title: "Myyttinen ja historiallinen tausta", kind: "historiallinen", body: "Helios, Sol, monen kulttuurin elämän valo. Tähtitieteellisesti Aurinko ei ole planeetta vaan tähti; astrologinen kieli kutsuu sitä silti yhdeksi seitsemästä valosta/vaeltajasta. Tropinen eläinrata kiinnitetään Auringon näennäiseen radan tasoon (ekliptikaan) ja kevättasaukseen." },
+      { title: "Myyttinen ja historiallinen tausta", kind: "historiallinen", body: "Helios, Sol, monen kulttuurin elämän valo. Tähtitieteellisesti Aurinko ei ole planeetta vaan tähti; astrologinen kieli kutsuu sitä silti yhdeksi seitsemästä valosta/vaeltajasta. Trooppinen eläinrata kiinnitetään Auringon näennäiseen radan tasoon (ekliptikaan) ja kevättasaukseen." },
       { title: "Gnostilainen arkonivastaavuus", kind: "gnostilainen", body: "Johanneksen apokryfissä Adonaios kuuluu seitsemään valtaan. Nimi kantaa herruuden sävyä (Adonai)." },
       { title: "Arkkityyppi", kind: "astrologinen", body: "Tietoisuus, elämä, keskus, näkyvyys, luova valo, tahdon sydän." },
       { title: "Korkeampi / alkuperäinen ilmaus", kind: "moderni", body: "Tietoisuus, elämä, luova valo." },

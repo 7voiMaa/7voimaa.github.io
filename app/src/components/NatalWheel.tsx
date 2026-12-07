@@ -25,7 +25,7 @@ export function NatalWheel({
 }) {
   const cx = 200, cy = 200, rOut = 190, rSign = 158, rHouse = 128, rIn = 78;
   const asc = chart.asc ?? 0;
-  // Rotate so Asc is at the left (9 o'clock), standard chart wheel
+  // Rotate so AC is at the left (9 o'clock), standard chart wheel
   const proj = (lon: number, r: number) => {
     const deg = 180 - (lon - asc); // left = asc
     const a = (deg * Math.PI) / 180;
@@ -85,7 +85,7 @@ export function NatalWheel({
         ))}
         {chart.asc != null && (
           <g onClick={() => onSelect({ kind: "asc" })} style={{ cursor: "pointer" }}>
-            {dotLabel(proj(chart.asc, rOut + 6), "Asc", "#c4a35a")}
+            {dotLabel(proj(chart.asc, rOut + 6), "AC", "#c4a35a")}
           </g>
         )}
         {chart.mc != null && (

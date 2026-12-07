@@ -200,7 +200,7 @@ export function ChartPage() {
         </h3>
         <p>
           {PLANET_GLYPH.sun} {formatZodiac(chart.byId.sun.lon)} · {PLANET_GLYPH.moon} {formatZodiac(chart.byId.moon.lon)}
-          {chart.asc != null ? ` · Asc ${formatZodiac(chart.asc)}` : ""}
+          {chart.asc != null ? ` · AC ${formatZodiac(chart.asc)}` : ""}
         </p>
       </div>
       <div className="card">
@@ -228,13 +228,16 @@ export function ChartPage() {
           kardinaali {chart.modalities.kardinaali} · kiinteä {chart.modalities.kiinteä} · muuttuva {chart.modalities.muuttuva}
         </p>
       </div>
-      {chart.houses && (
-        <div className="btn-row">
+      <div className="btn-row">
+        {chart.houses && (
           <button className="btn ghost" onClick={() => go("/huoneet")}>
             {ui.houses.openHouses}
           </button>
-        </div>
-      )}
+        )}
+        <button className="btn ghost" onClick={() => go("/sideerinen")}>
+          {ui.nav.sidereal}
+        </button>
+      </div>
       <div className="card">
         <h3>{ui.chart.aspects}</h3>
         {chart.aspects.slice(0, 18).map((a) => (

@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { copy } from "../lib/copy";
+import { APP_URL } from "../lib/url";
+import type { Locale } from "../lib/i18n";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = copy[locale].sidereal;
+---
+<Base locale={locale} route="sidereal" title={s.seoTitle} description={s.description}>
+  <div class="wrap page-head">
+    <p class="eyebrow">{s.eyebrow}</p>
+    <h1 class="glow-text">{s.heading}</h1>
+    <p class="lead">{s.lead}</p>
+  </div>
+
+  <div class="prose">
+    <h2>{s.whatTitle}</h2>
+    <p>{s.whatBody}</p>
+
+    <h2>{s.precessionTitle}</h2>
+    <p>{s.precessionBody1}</p>
+    <p>{s.precessionBody2}</p>
+
+    <h2>{s.usedTitle}</h2>
+    <p>{s.usedBody}</p>
+
+    <h2>{s.whyTitle}</h2>
+    <p>{s.whyBody1}</p>
+    <p>{s.whyBody2}</p>
+
+    <h2>{s.mixTitle}</h2>
+    <p>{s.mixBody}</p>
+
+    <h2>{s.appTitle}</h2>
+    <p>{s.appBody}</p>
+    <p><a class="btn" href={`${APP_URL()}#/sideerinen`}>{s.appCta}</a></p>
+  </div>
+</Base>

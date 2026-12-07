@@ -10,7 +10,7 @@ const iso = (d) => d.toISOString().slice(0, 10);
 export async function GET() {
   const entries = [];
   // Sivut, joilla on käännös kummallakin kielellä.
-  for (const route of ["home", "about", "blog", "privacy", "feedback"]) {
+  for (const route of ["home", "about", "sidereal", "blog", "privacy", "feedback"]) {
     const fi = absUrl(pageUrl("fi", route));
     const en = absUrl(pageUrl("en", route));
     const alternates = [["fi", fi], ["en", en], ["x-default", fi]];

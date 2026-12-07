@@ -46,6 +46,7 @@ const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const nav = [
   { href: pageUrl(locale, "home"), label: t.nav.home, id: "home", on: route === "home", cls: "home" },
   { href: pageUrl(locale, "about"), label: t.nav.about, id: "about", on: route === "about" },
+  { href: pageUrl(locale, "sidereal"), label: t.nav.sidereal, id: "sidereal", on: route === "sidereal" },
   { href: pageUrl(locale, "blog"), label: t.nav.blog, id: "blog", on: route === "blog" },
   { href: pageUrl(locale, "feedback"), label: t.nav.feedback, id: "feedback", on: route === "feedback" },
   { href: pageUrl(locale, "privacy"), label: t.nav.privacy, id: "privacy", on: route === "privacy", cls: "privacy-nav" },
@@ -124,6 +125,7 @@ const enHome = pageUrl("en", "home");
         <nav aria-label={t.footerAria}>
           <a href={APP_URL()}>{t.nav.openApp}</a>
           <a href={pageUrl(locale, "about")}>{t.nav.about}</a>
+          <a href={pageUrl(locale, "sidereal")}>{t.nav.sidereal}</a>
           <a href={pageUrl(locale, "blog")}>{t.nav.blog}</a>
           <a href={pageUrl(locale, "feedback")}>{t.nav.feedback}</a>
           <a href={pageUrl(locale, "rss")}>RSS</a>

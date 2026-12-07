@@ -11,6 +11,7 @@ export const routes = {
     blog: "blogi/",
     privacy: "tietosuoja/",
     feedback: "palaute/",
+    sidereal: "sideerinen-astrologia/",
     rss: "rss.xml",
   },
   en: {
@@ -19,6 +20,7 @@ export const routes = {
     blog: "en/blog/",
     privacy: "en/privacy/",
     feedback: "en/feedback/",
+    sidereal: "en/sidereal-astrology/",
     rss: "en/rss.xml",
   },
 } as const;

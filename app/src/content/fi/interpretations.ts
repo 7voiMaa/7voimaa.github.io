@@ -4,7 +4,7 @@ export const SIGN_TEXT: Record<SignName, { element: string; modality: string; bo
   Oinas: {
     element: "tuli",
     modality: "kardinaali",
-    body: "Oinas aloittaa tropisen vuoden kevättasauksesta. Se on Marsin päiväkotimerkki. Kysymys on lähdöstä, kynnyksestä ja suunnasta — ei pelkästä \"tarmosta\".",
+    body: "Oinas aloittaa trooppisen vuoden kevättasauksesta. Se on Marsin päiväkotimerkki. Kysymys on lähdöstä, kynnyksestä ja suunnasta — ei pelkästä \"tarmosta\".",
   },
   Härkä: {
     element: "maa",

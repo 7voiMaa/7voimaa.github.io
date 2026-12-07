@@ -84,6 +84,7 @@ export function Layout({
 
   const moreItems: [string, string][] = [
     ["/huoneet", m.nav.houses],
+    ["/sideerinen", m.nav.sidereal],
     ["/tarot", m.nav.tarot],
     ["/kammio", m.nav.occult],
     ["/kauttakulut", m.nav.transits],

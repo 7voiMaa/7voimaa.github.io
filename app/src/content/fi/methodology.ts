@@ -1,7 +1,7 @@
 export const METHODOLOGY_SECTIONS = [
   {
     title: "Laskenta",
-    body: "Planeettojen tropiset, geosentriset ekliptiset pituudet lasketaan Astronomy Engine -kirjastolla (näennäinen paikka, aberraatio mukana). Eläinrata on tropinen: 0° Oinasta on kevättasaus, ei tähtitaivaan tähdistö. Merkki ei siis ole sama asia kuin samanniminen tähdistö.",
+    body: "Planeettojen trooppiset, geosentriset ekliptiset pituudet lasketaan Astronomy Engine -kirjastolla (näennäinen paikka, aberraatio mukana). Eläinrata on trooppinen: 0° Oinasta on kevättasaus, ei tähtitaivaan tähdistö. Merkki ei siis ole sama asia kuin samanniminen tähdistö.",
   },
   {
     title: "Aika ja paikka",
@@ -21,7 +21,7 @@ export const METHODOLOGY_SECTIONS = [
   },
   {
     title: "Päivän kortti",
-    body: "Tarot-osion Päivän kortti ja kolmen kortin asetelma määräytyvät päivän taivaasta, eivät arvonnasta. Sama päivämäärä antaa aina saman tuloksen. Päivän kortti on ensisijaisesti Kuun tropisen merkin iso arkana. Jos klassinen planeetta kääntyy sinä päivänä perääntyväksi tai eteneväksi, sen kortti astuu etusijalle. Muuten etusijan saa tiukin soveltuva aspekti, jonka orbi on alle yksi aste. Päivän hallitsija näkyy erillisenä tietona. Asetelman asemat ovat Tietoisuus (päivän hallitsija), Ote (Kuun merkin kortti, tai Auringon merkin kortti jos se olisi sama) ja Liukeneminen (tiukin soveltuva aspekti, muuten Auringon merkin kortti tai seuraava vapaa kaldealainen planeettakortti).",
+    body: "Tarot-osion Päivän kortti ja kolmen kortin asetelma määräytyvät päivän taivaasta, eivät arvonnasta. Sama päivämäärä antaa aina saman tuloksen. Päivän kortti on ensisijaisesti Kuun trooppisen merkin iso arkana. Jos klassinen planeetta kääntyy sinä päivänä perääntyväksi tai eteneväksi, sen kortti astuu etusijalle. Muuten etusijan saa tiukin soveltuva aspekti, jonka orbi on alle yksi aste. Päivän hallitsija näkyy erillisenä tietona. Asetelman asemat ovat Tietoisuus (päivän hallitsija), Ote (Kuun merkin kortti, tai Auringon merkin kortti jos se olisi sama) ja Liukeneminen (tiukin soveltuva aspekti, muuten Auringon merkin kortti tai seuraava vapaa kaldealainen planeettakortti).",
   },
   {
     title: "Planeettataulut ja -tunnit",

@@ -18,6 +18,7 @@ import { ProfilesPage } from "./features/profiles/ProfilesPage";
 import { TarotPage } from "./features/tarot/TarotPage";
 import { OccultPage } from "./features/occult/OccultPage";
 import { HousesPage } from "./features/houses/HousesPage";
+import { SiderealPage } from "./features/sidereal/SiderealPage";
 
 const SPLASH_KEY = "seitseman-voimaa:splash";
 
@@ -35,6 +36,7 @@ function route(path: string) {
   if (path === "/modernit") return <ModernPage />;
   if (path.startsWith("/tarot")) return <TarotPage />;
   if (path === "/huoneet" || path.startsWith("/huoneet/")) return <HousesPage />;
+  if (path === "/sideerinen") return <SiderealPage />;
   if (path.startsWith("/kammio")) return <OccultPage />;
   if (path === "/kirjasto") return <LibraryPage />;
   if (path === "/menetelma") return <MethodologyPage />;

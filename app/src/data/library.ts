@@ -93,7 +93,7 @@ export const LIBRARY: LibraryEntry[] = [
     kind: "primaariteksti",
     tags: ["astrologia", "hellenismi"],
     summary:
-      "Keskeinen antiikin astrologinen teos. Kotipaikat (domicilia) ja ylennykset esitetään tässä perinteessä. Eläinrata on tropinen. Teos on astrologinen, ei tähtitieteellinen taulukko (Ptolemaioksen Almagest on eri teos).",
+      "Keskeinen antiikin astrologinen teos. Kotipaikat (domicilia) ja ylennykset esitetään tässä perinteessä. Eläinrata on trooppinen. Teos on astrologinen, ei tähtitieteellinen taulukko (Ptolemaioksen Almagest on eri teos).",
   },
   {
     id: "valens",

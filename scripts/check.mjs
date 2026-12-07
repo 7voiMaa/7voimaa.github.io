@@ -78,8 +78,8 @@ else {
     if (!existsSync(path.join(root, "sovellus", f))) problems.push("sovellus/" + f + " puuttuu");
 }
 for (const f of [
-  "rss.xml", "404.html", "blogi/index.html", "tietoa/index.html", "tietosuoja/index.html", "palaute/index.html", "index.html",
-  "en/index.html", "en/about/index.html", "en/blog/index.html", "en/privacy/index.html", "en/feedback/index.html", "en/rss.xml",
+  "rss.xml", "404.html", "blogi/index.html", "tietoa/index.html", "sideerinen-astrologia/index.html", "tietosuoja/index.html", "palaute/index.html", "index.html",
+  "en/index.html", "en/about/index.html", "en/sidereal-astrology/index.html", "en/blog/index.html", "en/privacy/index.html", "en/feedback/index.html", "en/rss.xml",
 ])
   if (!existsSync(path.join(root, f))) problems.push(f + " puuttuu");
 

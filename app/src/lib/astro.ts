@@ -522,7 +522,7 @@ export function upcomingEvents(from: Date, months = 8): SkyEvent[] {
           at: d,
           kind: "season",
           title,
-          detail: "Auringon ekliptinen pituus on 0°, 90°, 180° tai 270° (tropinen eläinrata).",
+          detail: "Auringon ekliptinen pituus on 0°, 90°, 180° tai 270° (trooppinen eläinrata).",
           category: "tahtitieteellinen",
         });
       }
