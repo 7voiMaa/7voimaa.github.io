@@ -155,7 +155,27 @@ export function topicKey(topic: Topic): string {
   return topic.id ? `${topic.type}:${topic.id}` : topic.type;
 }
 
-export function topicCardCopy(topic: Topic, locale: "fi" | "en"): { title: string; lead: string; cta: string } {
+export function topicCardCopy(topic: Topic, locale: "fi" | "en"): { title: string; lead: string; cta: string; label: string } {
+  const fi = locale === "fi";
+  return { ...baseCopy(topic, locale), label: topicLabel(topic, fi) };
+}
+
+function cap(t: string): string {
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+function topicLabel(topic: Topic, fi: boolean): string {
+  if (topic.type === "planet" && topic.id && PLANET_NAME[topic.id]) return fi ? `${PLANET_NAME[topic.id].fi}: merkki ja huone` : `${cap(PLANET_NAME[topic.id].en)}: sign and house`;
+  if (topic.type === "house" && topic.id) return fi ? `${topic.id}. huone` : `House ${topic.id}`;
+  if (topic.type === "house") return fi ? "Kaksitoista huonetta" : "The twelve houses";
+  if (topic.type === "sign" && topic.id && SIGN_NAME[topic.id]) return fi ? `Merkki ${SIGN_NAME[topic.id].fi}` : SIGN_NAME[topic.id].en;
+  if (topic.type === "tarot") return fi ? "Tarot-kortti" : "Tarot card";
+  if (topic.type === "archon") return fi ? "Valta ja muutospolku" : "Authority and path of change";
+  if (topic.type === "occult") return fi ? "Okkultinen kammio" : "Occult chamber";
+  return fi ? "Avaa sovellus" : "Open the app";
+}
+
+function baseCopy(topic: Topic, locale: "fi" | "en"): { title: string; lead: string; cta: string } {
   const cta = locale === "fi" ? "Tutki omalla kartallasi" : "Explore on your own chart";
   if (topic.type === "planet" && topic.id && PLANET_NAME[topic.id]) {
     const n = PLANET_NAME[topic.id];

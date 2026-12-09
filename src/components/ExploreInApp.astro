@@ -8,7 +8,7 @@ interface Props {
   topics?: { type: string; id?: string | number }[];
 }
 const { locale, topics = [] } = Astro.props;
-const items: { topic: Topic; href: string; title: string; lead: string; cta: string }[] = [];
+const items: { topic: Topic; href: string; title: string; lead: string; cta: string; label: string }[] = [];
 for (const raw of topics) {
   const topic = normalizeTopic(raw);
   if (!topic) continue;
@@ -16,14 +16,21 @@ for (const raw of topics) {
   items.push({ topic, href: `${APP_URL()}#${appPathForTopic(topic)}`, ...copy });
 }
 ---
-{items.length > 0 && (
-  <aside class="explore-card" aria-label={locale === "fi" ? "Tutki omalla kartallasi" : "Explore on your own chart"}>
-    {items.map((item) => (
-      <div class="explore-item">
-        <h2 class="glow-text">{item.title}</h2>
-        <p>{item.lead}</p>
-        <p><a class="btn" href={item.href}>{item.cta}</a></p>
-      </div>
-    ))}
+{items.length === 1 && (
+  <aside class="explore-card" aria-label={items[0].title}>
+    <h2 class="glow-text">{items[0].title}</h2>
+    <p>{items[0].lead}</p>
+    <p><a class="btn" href={items[0].href}>{items[0].cta}</a></p>
+  </aside>
+)}
+{items.length > 1 && (
+  <aside class="explore-card" aria-label={items[0].title}>
+    <h2 class="glow-text">{items[0].title}</h2>
+    <p>{locale === "fi" ? "Avaa sovellus ja katso nämä kohdat omalla kartallasi." : "Open the app and look at these points on your own chart."}</p>
+    <div class="explore-links">
+      {items.map((item) => (
+        <a class="btn" href={item.href}>{item.label}</a>
+      ))}
+    </div>
   </aside>
 )}
