@@ -104,7 +104,7 @@ const enHome = pageUrl("en", "home");
     <header class="site-header">
       <div class="wrap header-inner">
         <div class="brand-row">
-          <a class="brand" href={pageUrl(locale, "home")}><img src={url("logo-mark.svg")} alt="" width="38" height="38" /><span>{brand.name}</span></a>
+          <a class="brand" href={pageUrl(locale, "home")}><img src={url("logo-mark.svg")} alt="" width="38" height="38" /><span class="brand-text"><span>{brand.name}</span><small class="brand-tagline">{locale === "fi" ? brand.taglineFi : brand.taglineEn}</small></span></a>
           <nav class="lang-switch" aria-label={t.langAria}>
             <a href={locale === "fi" ? selfUrl : altUrl} hreflang="fi" lang="fi" data-set-lang="fi" aria-current={locale === "fi" ? "true" : undefined}>FI</a>
             <span class="sep" aria-hidden="true">|</span>

@@ -2,8 +2,8 @@
 
 export const brand = {
   name: "Seitsemän voimaa",
-  taglineFi: "Astrologinen syväanalyysi",
-  taglineEn: "Astrological deep analysis",
+  taglineFi: "Astrologia ja tähtikartta",
+  taglineEn: "Astrology and birth chart",
   author: "Karoliina Peippo",
 } as const;
 

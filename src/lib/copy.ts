@@ -20,7 +20,7 @@ const fi = {
     noTracking: "Sivusto ei käytä evästeitä. Käyntitilastot ovat nimettömiä.",
   },
   rssTitle: "Seitsemän voimaa – blogi",
-  homeTitle: "Seitsemän voimaa · Astrologinen syväanalyysi ja syntymäkartta",
+  homeTitle: "Seitsemän voimaa · Astrologia ja tähtikartta",
   defaultDescription:
     "Astrologinen syväanalyysi suomeksi: syntymäkartta, planeetat ja huoneet, alkemia, hermetismi ja gnostilainen symboliikka. Toimii selaimessa ja puhelimessa.",
   home: {
@@ -225,7 +225,7 @@ const en = {
     noTracking: "This site uses no cookies. Visit statistics are anonymous.",
   },
   rssTitle: "Seitsemän voimaa – blog",
-  homeTitle: "Seitsemän voimaa · Astrological deep analysis and birth chart",
+  homeTitle: "Seitsemän voimaa · Astrology and birth chart",
   defaultDescription:
     "Astrological deep analysis: birth chart, planets and houses, alchemy, hermeticism and gnostic symbolism. Runs in the browser and on the phone. App text in Finnish.",
   home: {
